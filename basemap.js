@@ -52,10 +52,10 @@ L.control.scale().addTo(map);
 // ------------------------------------------------------------
 // AUTOMATIC MARKER SPACING
 // ------------------------------------------------------------
-// UW Food Services, colleges, and Student Society icons are 50px.
-// WUSA has a larger, 75px icon. Maintain an 8px gap for all icons.
-const STANDARD_ICON_SIZE = 50;
-const WUSA_ICON_SIZE = 75;
+// UW Food Services, colleges, and Student Society icons are 45px.
+// WUSA has a larger, 65px icon. Maintain an 8px gap for all icons.
+const STANDARD_ICON_SIZE = 45;
+const WUSA_ICON_SIZE = 65;
 const MARKER_GAP_PX = 8;
 
 // Keep original GeoJSON positions unchanged.
@@ -295,7 +295,7 @@ async function loadCollegeLocations() {
 }
 
 // ------------------------------------------------------------
-// WUSA LOCATION — 75 x 75 PIXEL IMAGE
+// WUSA LOCATION — 65 x 65 PIXEL IMAGE
 // ------------------------------------------------------------
 async function loadWusaLocation() {
     try {
