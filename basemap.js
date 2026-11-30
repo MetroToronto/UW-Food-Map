@@ -192,13 +192,104 @@ function createBuildingCodeMarker(feature, latlng) {
     return L.marker(latlng, { icon: buildingIcon });
 }
 
+// ------------------------------------------------------------
+// RESTORE MAP CENTRE AFTER CLOSING A POPUP
+// ------------------------------------------------------------
+// Disable Leaflet's built-in popup auto-pan in attachFoodPopup(),
+// so we can capture the map centre BEFORE any adjustment.
+// This moves the map only when a popup would be cut off by the edge.
+let activeFoodPopup = null;
+let pendingPopupRestore = null;
+
+function keepFoodPopupVisible(popup) {
+    const element = popup.getElement();
+    if (!element) return;
+
+    const mapRect = map.getContainer().getBoundingClientRect();
+    const popupRect = element.getBoundingClientRect();
+    const padding = 16;
+
+    // A positive panBy x/y moves the popup left/up respectively.
+    let shiftX = 0;
+    let shiftY = 0;
+
+    const leftLimit = mapRect.left + padding;
+    const rightLimit = mapRect.right - padding;
+    const topLimit = mapRect.top + padding;
+    const bottomLimit = mapRect.bottom - padding;
+
+    if (popupRect.right > rightLimit) {
+        shiftX = popupRect.right - rightLimit;
+    } else if (popupRect.left < leftLimit) {
+        shiftX = popupRect.left - leftLimit;
+    }
+
+    if (popupRect.top < topLimit) {
+        shiftY = popupRect.top - topLimit;
+    } else if (popupRect.bottom > bottomLimit) {
+        shiftY = popupRect.bottom - bottomLimit;
+    }
+
+    if (shiftX !== 0 || shiftY !== 0) {
+        map.panBy([shiftX, shiftY], {
+            animate: true,
+            duration: 0.25
+        });
+    }
+}
+
+map.on("popupopen", event => {
+    // If another marker was just selected, continue using the centre
+    // from before the first popup rather than the temporarily panned view.
+    const originalCenter = pendingPopupRestore
+        ? pendingPopupRestore.center
+        : map.getCenter();
+
+    pendingPopupRestore = null;
+    const state = { popup: event.popup, center: originalCenter };
+    activeFoodPopup = state;
+
+    requestAnimationFrame(() => {
+        // Do not pan for a popup that was already closed/replaced.
+        if (activeFoodPopup !== state) return;
+        keepFoodPopupVisible(event.popup);
+    });
+});
+
+map.on("popupclose", event => {
+    if (!activeFoodPopup || activeFoodPopup.popup !== event.popup) {
+        return;
+    }
+
+    const restore = { center: activeFoodPopup.center };
+    activeFoodPopup = null;
+    pendingPopupRestore = restore;
+
+    // Waiting a frame avoids jumping when the user clicks directly
+    // from one food-location popup to a different food-location popup.
+    requestAnimationFrame(() => {
+        if (pendingPopupRestore !== restore || activeFoodPopup) return;
+        pendingPopupRestore = null;
+
+        // Restore the map's position; preserve the user's zoom level.
+        if (!map.getCenter().equals(restore.center)) {
+            map.panTo(restore.center, {
+                animate: true,
+                duration: 0.25
+            });
+        }
+    });
+});
+
 // Keep the same clickable, three-tab popup on every marker.
 function attachFoodPopup(feature, layer, locationType, iconSize = STANDARD_ICON_SIZE) {
     const popup = createFoodPopup(feature.properties || {}, locationType);
     layer.bindPopup(popup, {
         className: "food-location-popup",
         minWidth: 260,
-        maxWidth: 380
+        maxWidth: 380,
+        // Custom auto-pan below saves/restores the original map centre.
+        autoPan: false
     });
     registerFoodMapMarker(layer, iconSize);
 }
