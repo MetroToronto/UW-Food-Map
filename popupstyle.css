@@ -9,10 +9,36 @@
     width: auto !important;
 }
 
-.food-location-popup .leaflet-popup-close-button {
-    top: 9px;
-    right: 9px;
-    z-index: 2;
+/* High-visibility red close button in the popup top-right. */
+.food-location-popup a.leaflet-popup-close-button {
+    top: 10px;
+    right: 10px;
+    z-index: 5;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #c62828;
+    color: #fff !important;
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+}
+
+.food-location-popup a.leaflet-popup-close-button:hover {
+    background: #9f1d1d;
+    color: #fff !important;
+}
+
+.food-location-popup a.leaflet-popup-close-button:focus-visible {
+    outline: 3px solid #222;
+    outline-offset: 2px;
 }
 
 .food-popup {
@@ -33,7 +59,7 @@
 }
 
 .food-popup-header {
-    padding-right: 21px; /* Space for Leaflet's close button */
+    padding-right: 43px; /* Leave room for the larger red close button */
     padding-bottom: 15px;
 }
 
