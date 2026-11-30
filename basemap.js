@@ -3,7 +3,7 @@
 // ------------------------------------------------------------
 // Chosen starting map centre (latitude, longitude).
 const Campus_Centerpoint = [43.471651, -80.545690];
-const START_ZOOM = 16.25; // Maximum permitted zoom-out
+const START_ZOOM = 15.5; // Starting zoom and maximum permitted zoom-out
 
 // Limits how far users can pan when zoomed in.
 const CAMPUS_BOUNDS = L.latLngBounds(
@@ -40,10 +40,12 @@ function updateMapMovement() {
 map.on("zoomend", updateMapMovement);
 updateMapMovement();
 
-// OpenStreetMap basemap and scale
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+// OpenStreetMap Humanitarian (HOT) basemap and scale
+// Map data by OpenStreetMap contributors; humanitarian style hosted by OSM France.
+L.tileLayer("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", {
     maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    subdomains: "abc",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Tiles style by <a href="https://www.hotosm.org/">Humanitarian OpenStreetMap Team</a>, hosted by <a href="https://openstreetmap.fr/">OpenStreetMap France</a>'
 }).addTo(map);
 L.control.scale().addTo(map);
 
