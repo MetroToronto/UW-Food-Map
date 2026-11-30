@@ -82,24 +82,24 @@ body {
     line-height: 1.45;
 }
 
-/* UW Food Services building code markers: 50px circles */
+/* UW Food Services and college building-code markers: 45px circles */
 .uw-building-icon {
     background: transparent;
     border: none;
 }
 
 .uw-building-circle {
-    width: 50px;
-    height: 50px;
+    width: 45px;
+    height: 45px;
     background-color: #fff;
-    border: 3.5px solid #000;
+    border: 3px solid #000;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #000;
     font-family: Arial, sans-serif;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
     white-space: nowrap;
 }
