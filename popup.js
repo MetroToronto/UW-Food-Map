@@ -1,4 +1,4 @@
-// Shared popup builder for UW Food Services and Student Society markers.
+// Popup builder for UW Food Services, Student Societies, colleges, and WUSA.
 // These are temporary example prices. Real food data can be connected later.
 const SAMPLE_STORE_NAME = "Evergreen Cafe";
 const SAMPLE_FOOD_PRICES = [
@@ -22,6 +22,11 @@ function popupElement(tag, className, text) {
  * Supports food services, Student Societies, colleges, and WUSA.
  */
 function createFoodPopup(properties, locationType) {
+    // WUSA has a dedicated logo-based store selector.
+    if (locationType === "wusa") {
+        return createWusaPopup(properties);
+    }
+
     const building = properties.BuildingName || "Unknown building";
     const code = properties.BuildingCode || "";
     const buildingLabel = code ? `${building} (${code})` : building;
@@ -41,9 +46,6 @@ function createFoodPopup(properties, locationType) {
         subtitle = [code, "College Food Location"].filter(Boolean).join(" · ");
         // Use the supplied name rather than the temporary Evergreen Cafe name.
         storeName = properties.StoreName || SAMPLE_STORE_NAME;
-    } else if (locationType === "wusa") {
-        title = "WUSA";
-        subtitle = buildingLabel;
     } else {
         title = building;
         subtitle = [code, "UW Food Services"].filter(Boolean).join(" · ");
@@ -153,5 +155,188 @@ function createFoodPopup(properties, locationType) {
 
     root.append(tabs, sections);
     showTab("prices");
+    return root;
+}
+
+
+// ============================================================
+// WUSA-ONLY POPUP
+// The four store logos are displayed in the requested order.
+// Prices can be added to each store detail view later.
+// ============================================================
+function createWusaPopup(properties) {
+    const root = popupElement("div", "food-popup food-popup--wusa");
+    const buildingName = properties.BuildingName || "Student Life Centre";
+    const buildingCode = properties.BuildingCode || "SLC";
+
+    // Keep the WUSA heading, but use a different layout underneath.
+    const header = popupElement("div", "food-popup-header");
+    header.append(
+        popupElement("h2", "food-popup-title", "WUSA"),
+        popupElement(
+            "p",
+            "food-popup-subtitle",
+            `${buildingName} (${buildingCode})`
+        )
+    );
+    root.appendChild(header);
+
+    // WUSA has two tabs only: Price List and Hours.
+    const tabs = popupElement("div", "food-popup-tabs");
+    tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-label", "WUSA location details");
+
+    const priceTab = popupElement("button", "food-popup-tab is-active", "Price List");
+    priceTab.type = "button";
+    priceTab.setAttribute("role", "tab");
+    priceTab.setAttribute("aria-selected", "true");
+
+    const hoursTab = popupElement(
+        "button", "food-popup-tab food-popup-tab-hours", "Hours"
+    );
+    hoursTab.type = "button";
+    hoursTab.setAttribute("role", "tab");
+    hoursTab.setAttribute("aria-selected", "false");
+    hoursTab.tabIndex = -1;
+
+    const uniqueId = ++popupSequence;
+    priceTab.id = `popup-${uniqueId}-wusa-prices-tab`;
+    hoursTab.id = `popup-${uniqueId}-wusa-hours-tab`;
+    priceTab.setAttribute("aria-controls", `popup-${uniqueId}-wusa-prices-panel`);
+    hoursTab.setAttribute("aria-controls", `popup-${uniqueId}-wusa-hours-panel`);
+    tabs.append(priceTab, hoursTab);
+
+    const sections = popupElement("div", "food-popup-sections");
+    const pricePanel = popupElement("section", "food-popup-panel wusa-price-panel");
+    pricePanel.id = `popup-${uniqueId}-wusa-prices-panel`;
+    pricePanel.setAttribute("role", "tabpanel");
+    pricePanel.setAttribute("aria-labelledby", priceTab.id);
+
+    const hoursPanel = popupElement("section", "food-popup-panel food-popup-empty");
+    hoursPanel.id = `popup-${uniqueId}-wusa-hours-panel`;
+    hoursPanel.setAttribute("role", "tabpanel");
+    hoursPanel.setAttribute("aria-labelledby", hoursTab.id);
+    hoursPanel.hidden = true; // Intentionally blank for now.
+
+    // Store menu: four clickable images, from top to bottom.
+    const storeMenu = popupElement("div", "wusa-store-menu");
+    const storeDetail = popupElement("div", "wusa-store-detail");
+    storeDetail.hidden = true;
+
+    const stores = [
+        { name: "Flock Stop", file: "Flock Stop.png" },
+        { name: "The Bomber", file: "The Bomber.png" },
+        { name: "Chaska", file: "Chaska.png" },
+        { name: "Smarty Pants", file: "Smarty Pants.png" }
+    ];
+
+    function openStore(storeName) {
+        storeMenu.hidden = true;
+        storeDetail.hidden = false;
+        storeTitle.textContent = storeName;
+        storeDetail.dataset.storeName = storeName;
+        // No example prices: each store will have its own data later.
+        backButton.focus();
+    }
+
+    for (const store of stores) {
+        const button = popupElement("button", "wusa-store-button");
+        button.type = "button";
+        button.setAttribute("aria-label", `View ${store.name} prices`);
+
+        const logo = popupElement("img", "wusa-store-logo");
+        logo.src = `icons/WUSA-popup/${store.file}`;
+        logo.alt = store.name;
+        logo.loading = "lazy";
+
+        // If an image is missing, still allow the store to be selected.
+        const fallback = popupElement("span", "wusa-store-fallback", store.name);
+        fallback.hidden = true;
+        logo.addEventListener("error", () => {
+            logo.hidden = true;
+            fallback.hidden = false;
+        });
+
+        button.append(logo, fallback);
+        button.addEventListener("click", event => {
+            event.stopPropagation();
+            openStore(store.name);
+        });
+        storeMenu.appendChild(button);
+    }
+
+    // Detail screen: selected store title and a light back-arrow button.
+    const detailHeader = popupElement("div", "wusa-store-detail-header");
+    const storeTitle = popupElement("h3", "wusa-store-detail-title");
+    const backButton = popupElement("button", "wusa-back-button", "←");
+    backButton.type = "button";
+    backButton.setAttribute("aria-label", "Back to WUSA stores");
+    backButton.title = "Back to stores";
+
+    function showStoreMenu() {
+        storeDetail.hidden = true;
+        storeMenu.hidden = false;
+        storeTitle.textContent = "";
+        delete storeDetail.dataset.storeName;
+    }
+
+    backButton.addEventListener("click", event => {
+        event.stopPropagation();
+        showStoreMenu();
+    });
+
+    detailHeader.append(storeTitle, backButton);
+    storeDetail.appendChild(detailHeader);
+    // Store-specific food prices will be inserted below the title later.
+
+    pricePanel.append(storeMenu, storeDetail);
+    sections.append(pricePanel, hoursPanel);
+    root.append(tabs, sections);
+
+    function selectTab(which) {
+        const pricesSelected = which === "prices";
+        priceTab.classList.toggle("is-active", pricesSelected);
+        hoursTab.classList.toggle("is-active", !pricesSelected);
+        priceTab.setAttribute("aria-selected", String(pricesSelected));
+        hoursTab.setAttribute("aria-selected", String(!pricesSelected));
+        priceTab.tabIndex = pricesSelected ? 0 : -1;
+        hoursTab.tabIndex = pricesSelected ? -1 : 0;
+        pricePanel.hidden = !pricesSelected;
+        hoursPanel.hidden = pricesSelected;
+    }
+
+    priceTab.addEventListener("click", event => {
+        event.stopPropagation();
+        selectTab("prices");
+    });
+    hoursTab.addEventListener("click", event => {
+        event.stopPropagation();
+        selectTab("hours");
+    });
+
+    // Keyboard navigation between the two tabs.
+    for (const [button, which] of [
+        [priceTab, "prices"], [hoursTab, "hours"]
+    ]) {
+        button.addEventListener("keydown", event => {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+            event.preventDefault();
+            const next = which === "prices" ? hoursTab : priceTab;
+            const nextTab = which === "prices" ? "hours" : "prices";
+            selectTab(nextTab);
+            next.focus();
+        });
+    }
+
+    // On every new opening, show the original four-store menu.
+    // The map object exists when this function is called from basemap.js.
+    if (typeof map !== "undefined") {
+        map.on("popupopen", event => {
+            if (event.popup.getContent() !== root) return;
+            selectTab("prices");
+            showStoreMenu();
+        });
+    }
+
     return root;
 }
