@@ -82,7 +82,7 @@ body {
     line-height: 1.45;
 }
 
-/* UW Food Services and college building-code markers: 40px circles */
+/* UW Food Services building-code markers: 40px circles */
 .uw-building-icon {
     background: transparent;
     border: none;
@@ -102,6 +102,46 @@ body {
     font-size: 14px;
     font-weight: bold;
     white-space: nowrap;
+}
+
+/* Student Society, College, and WUSA PNGs in black circular frames.
+   The frame fills the Leaflet icon box, so it remains 40px (or WUSA 60px).
+   The border matches the 3px UW Food Services outline. */
+.uw-logo-marker {
+    background: transparent;
+    border: none;
+}
+
+.uw-logo-marker-ring {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border: 3px solid #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.uw-logo-marker-image {
+    display: block;
+    width: calc(100% - 6px);
+    height: calc(100% - 6px);
+    object-fit: contain;
+}
+
+.uw-logo-marker-image[hidden],
+.uw-logo-marker-fallback[hidden] {
+    display: none;
+}
+
+.uw-logo-marker-fallback {
+    color: #000;
+    font-size: 11px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    text-align: center;
 }
 
 /* Smaller boxes on phones */
