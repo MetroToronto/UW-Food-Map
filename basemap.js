@@ -53,9 +53,9 @@ L.control.scale().addTo(map);
 // AUTOMATIC MARKER SPACING
 // ------------------------------------------------------------
 // UW Food Services, colleges, and Student Society icons are 40px.
-// WUSA has a larger, 65px icon. Maintain an 8px gap for all icons.
+// WUSA has a larger, 60px icon. Maintain an 8px gap for all icons.
 const STANDARD_ICON_SIZE = 40;
-const WUSA_ICON_SIZE = 65;
+const WUSA_ICON_SIZE = 60;
 const MARKER_GAP_PX = 8;
 
 // Keep original GeoJSON positions unchanged.
@@ -173,7 +173,7 @@ function updateMarkerSpacing() {
 
 map.on("zoomend moveend resize", updateMarkerSpacing);
 
-// Shared icon for UW Food Services and college building-code markers.
+// UW Food Services: building codes displayed in white circles.
 function createBuildingCodeMarker(feature, latlng) {
     const buildingCode = feature.properties?.BuildingCode || "?";
 
@@ -190,6 +190,41 @@ function createBuildingCodeMarker(feature, latlng) {
     });
 
     return L.marker(latlng, { icon: buildingIcon });
+}
+
+// Student Society, College and WUSA PNGs in the SAME circular black outline.
+// The outer circle (including its border) is exactly 40px or 60px.
+function createLogoMarker(filename, latlng, iconSize, fallbackText) {
+    const frame = document.createElement("div");
+    frame.className = "uw-logo-marker-ring";
+
+    const img = document.createElement("img");
+    img.className = "uw-logo-marker-image";
+    img.src = `icons/${filename}`;
+    img.alt = fallbackText;
+    img.draggable = false;
+
+    // Still display an identifiable circle if a PNG is missing.
+    const fallback = document.createElement("span");
+    fallback.className = "uw-logo-marker-fallback";
+    fallback.textContent = fallbackText;
+    fallback.hidden = true;
+    img.addEventListener("error", () => {
+        img.hidden = true;
+        fallback.hidden = false;
+    });
+
+    frame.append(img, fallback);
+
+    const icon = L.divIcon({
+        html: frame,
+        className: "uw-logo-marker",
+        iconSize: [iconSize, iconSize],
+        iconAnchor: [iconSize / 2, iconSize / 2],
+        popupAnchor: [0, -iconSize / 2]
+    });
+
+    return L.marker(latlng, { icon });
 }
 
 // ------------------------------------------------------------
@@ -326,27 +361,17 @@ async function loadStudentSocietyLocations() {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const geojson = await response.json();
 
-        const availableIcons = [
-            "AHSUM", "ASU", "ESS", "EngSoc", "GSA", "MathSoc", "SciSoc"
-        ];
-
         const layer = L.geoJSON(geojson, {
-            // WUSA is now loaded from its own WUSA_Location.geojson file.
-            // Prevent a duplicate if it also exists in the society data.
+            // WUSA uses the separate WUSA_Location.geojson file.
             filter: feature => feature.properties?.StudentSocietyCode !== "WUSA",
 
             pointToLayer: (feature, latlng) => {
-                const code = feature.properties?.StudentSocietyCode;
-                if (!availableIcons.includes(code)) return L.marker(latlng);
-
-                const societyIcon = L.icon({
-                    iconUrl: `icons/${code}.png`,
-                    iconSize: [STANDARD_ICON_SIZE, STANDARD_ICON_SIZE],
-                    iconAnchor: [STANDARD_ICON_SIZE / 2, STANDARD_ICON_SIZE / 2],
-                    popupAnchor: [0, -STANDARD_ICON_SIZE / 2]
-                });
-
-                return L.marker(latlng, { icon: societyIcon });
+                const code = String(feature.properties?.StudentSocietyCode || "");
+                // Codes are filenames; accept only safe filename characters.
+                const filename = /^[a-zA-Z0-9_-]+$/.test(code)
+                    ? `${code}.png`
+                    : "missing-icon.png";
+                return createLogoMarker(filename, latlng, STANDARD_ICON_SIZE, code || "?");
             },
 
             onEachFeature: (feature, marker) => {
@@ -371,8 +396,15 @@ async function loadCollegeLocations() {
         const geojson = await response.json();
 
         const layer = L.geoJSON(geojson, {
-            // Identical white circle / black border / building code styling.
-            pointToLayer: createBuildingCodeMarker,
+            // College logos from CollegeCode, e.g. UTD.png and SJ1.png.
+            // They use the same black circle border as every other marker.
+            pointToLayer: (feature, latlng) => {
+                const code = String(feature.properties?.CollegeCode || "");
+                const filename = /^[a-zA-Z0-9_-]+$/.test(code)
+                    ? `${code}.png`
+                    : "missing-icon.png";
+                return createLogoMarker(filename, latlng, STANDARD_ICON_SIZE, code || "?");
+            },
             onEachFeature: (feature, marker) => {
                 attachFoodPopup(feature, marker, "college");
             }
@@ -386,7 +418,7 @@ async function loadCollegeLocations() {
 }
 
 // ------------------------------------------------------------
-// WUSA LOCATION — 65 x 65 PIXEL IMAGE
+// WUSA LOCATION — 60 x 60 PIXEL LOGO WITH BLACK BORDER
 // ------------------------------------------------------------
 async function loadWusaLocation() {
     try {
@@ -395,15 +427,9 @@ async function loadWusaLocation() {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const geojson = await response.json();
 
-        const wusaIcon = L.icon({
-            iconUrl: "icons/WUSA.png",
-            iconSize: [WUSA_ICON_SIZE, WUSA_ICON_SIZE],
-            iconAnchor: [WUSA_ICON_SIZE / 2, WUSA_ICON_SIZE / 2],
-            popupAnchor: [0, -WUSA_ICON_SIZE / 2]
-        });
-
         const layer = L.geoJSON(geojson, {
-            pointToLayer: (feature, latlng) => L.marker(latlng, { icon: wusaIcon }),
+            pointToLayer: (feature, latlng) =>
+                createLogoMarker("WUSA.png", latlng, WUSA_ICON_SIZE, "WUSA"),
             onEachFeature: (feature, marker) => {
                 attachFoodPopup(feature, marker, "wusa", WUSA_ICON_SIZE);
             }
