@@ -182,3 +182,116 @@
         font-size: 11px;
     }
 }
+
+
+/* ============================================================
+   WUSA popup — store logo selection and store detail view
+   ============================================================ */
+
+/* Keep the WUSA menu separate from regular food location pricing. */
+.food-popup--wusa .food-popup-panel {
+    padding-top: 12px;
+}
+
+.food-popup--wusa .food-popup-tabs {
+    gap: 14px;
+}
+
+/* The logo selector can scroll on shorter/mobile screens. */
+.wusa-store-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: min(53vh, 410px);
+    overflow-y: auto;
+    padding: 3px 3px 5px;
+    scrollbar-width: thin;
+}
+
+.wusa-store-menu[hidden],
+.wusa-store-detail[hidden] {
+    display: none;
+}
+
+.wusa-store-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 100%;
+    height: 90px;
+    padding: 6px 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.wusa-store-button:hover {
+    border-color: #aaaaaa;
+    background: #f9f9f9;
+}
+
+.wusa-store-button:focus-visible,
+.wusa-back-button:focus-visible {
+    outline: 2px solid #252525;
+    outline-offset: 2px;
+}
+
+.wusa-store-logo {
+    display: block;
+    width: 100%;
+    max-height: 78px;
+    object-fit: contain; /* Show each complete logo without cropping. */
+}
+
+.wusa-store-logo[hidden],
+.wusa-store-fallback[hidden] {
+    display: none;
+}
+
+.wusa-store-fallback {
+    color: #242424;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.wusa-store-detail {
+    min-height: 165px;
+}
+
+.wusa-store-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.wusa-store-detail-title {
+    margin: 2px 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Light-coloured back arrow, on the top-right opposite store title. */
+.wusa-back-button {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #dddddd;
+    border-radius: 50%;
+    background: #f5f5f5;
+    color: #333333;
+    font-family: Arial, sans-serif;
+    font-size: 21px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.wusa-back-button:hover {
+    background: #e8e8e8;
+}
