@@ -48,13 +48,13 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -80.54613339,
-          43.47242353
+          -80.540642,
+          43.475465
         ]
       },
       "properties": {
-        "BuildingCode": "PAC",
-        "BuildingName": "Physical Activities Complex"
+        "BuildingCode": "EC5",
+        "BuildingName": "East Campus 5"
       }
     },
     {
