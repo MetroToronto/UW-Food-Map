@@ -31,7 +31,7 @@ body {
     z-index: 1000;
     top: 18px;
     left: 18px;
-    width: 365px;
+    width: 350px;
     max-width: calc(100vw - 90px);
     padding: 20px 22px;
     background: #fff;
@@ -40,16 +40,16 @@ body {
     pointer-events: none;
 }
 
-/* Large WUSA logo at the top of the same box */
+/* Compact WUSA logo at the top of the same box */
 .wusa-logo {
     display: block;
-    width: 225px;
+    width: 165px;
     max-width: 100%;
     height: auto;
-    max-height: 90px;
+    max-height: 60px;
     object-fit: contain;
     object-position: left center;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
 .map-branding h1 {
@@ -139,9 +139,9 @@ body {
     }
 
     .wusa-logo {
-        width: 190px;
-        max-height: 70px;
-        margin-bottom: 12px;
+        width: 135px;
+        max-height: 50px;
+        margin-bottom: 10px;
     }
 
     .map-branding h1 {
