@@ -1,0 +1,572 @@
+Vendor,Listing Type,Food Group,Item Name,Cost,ItemCode,BuildingCode,Store
+WUSA,,Hot Meals,Bacon and Cheese Sandwich,$4.79,BreakfastBagel,SLC,Flock Stop
+WUSA,,Hot Meals,Burrito,$6.99,Burrito,SLC,Flock Stop
+WUSA,,Hot Meals,Egg and Cheese Breakfast Sandwich,$3.99,BreakfastBagel,SLC,Flock Stop
+WUSA,,Hot Meals,Hot Rice Meal,$9.49,RiceMeal,SLC,Flock Stop
+WUSA,,Hot Meals,Sausage and Cheese Breakfast Sandwich,$2.99,BreakfastBagel,SLC,Flock Stop
+WUSA,,Hot Meals,Sausage Breakfast Sandwich,$4.79,BreakfastBagel,SLC,Flock Stop
+WUSA,,Cold Meals,California Sushi,$6.99,SushiTray,SLC,Flock Stop
+WUSA,,Cold Meals,Assorted Wraps,$7.49,Wrap,SLC,Flock Stop
+WUSA,,Cold Meals,Fresh Salad Bowl (Small),$5.79,SaladSmall,SLC,Flock Stop
+WUSA,,Cold Meals,Garden Salad,$7.99,SaladLarge,SLC,Flock Stop
+WUSA,,Cold Meals,Half Sub Sandwich,$4.99,SubSandwichHalf,SLC,Flock Stop
+WUSA,,Cold Meals,Assorted Sandwich Subs,$7.99,SubSandwich,SLC,Flock Stop
+WUSA,,Cold Meals,Vegetarian Bowl,$10.99,SaladBowl,SLC,Flock Stop
+WUSA,,Cold Meals,Veggie and Dip,$5.99,VeggieDip,SLC,Flock Stop
+WUSA,,Cold Meals,Wedge Sandwich,$5.99,WedgeSandwich,SLC,Flock Stop
+WUSA,,Snacks,Chip Bag,$1.99,ChipBag,SLC,Flock Stop
+WUSA,,Snacks,Cinnamon Bun,,CinnamonBun,SLC,Flock Stop
+WUSA,,Snacks,Cookie,$1.49,SmallCookie,SLC,Flock Stop
+WUSA,,Snacks,Donut,,Donut,SLC,Flock Stop
+WUSA,,Snacks,Goldfish,,Goldfish,SLC,Flock Stop
+WUSA,,Snacks,Hummus Dip,$3.19,HummusDip,SLC,Flock Stop
+WUSA,,Snacks,Ice Cream Cone,$3.49,IceCreamCone,SLC,Flock Stop
+WUSA,,Snacks,Ice Cream Sandwich,$1.99,IceCreamSandwich,SLC,Flock Stop
+WUSA,,Snacks,Ice Pop,$0.99,IcePop,SLC,Flock Stop
+WUSA,,Snacks,Jamaican Patty,$1.99,JamaicanPatty,SLC,Flock Stop
+WUSA,,Snacks,Kraft Dinner Cup,$2.79,KraftCup,SLC,Flock Stop
+WUSA,,Snacks,Muffin,$2.19,Muffin,SLC,Flock Stop
+WUSA,,Snacks,Nutella and GO,$3.29,Nutella,SLC,Flock Stop
+WUSA,,Snacks,Ramen Cup,$3.19,RamenCup,SLC,Flock Stop
+WUSA,,Drinks,Arizona Tea,$2.49,Arizona,SLC,Flock Stop
+WUSA,,Drinks,Celsius Energy Drink,$4.79,Celsius,SLC,Flock Stop
+WUSA,,Drinks,Gatorade (591ml),$2.79,Gatorade591,SLC,Flock Stop
+WUSA,,Drinks,Gatorade (710ml),$3.49,Gatorade710,SLC,Flock Stop
+WUSA,,Drinks,Monster Energy Drink (355ml),$4.79,Monster,SLC,Flock Stop
+WUSA,,Drinks,Oasis Juice,$2.19,Oasis,SLC,Flock Stop
+WUSA,,Drinks,Pop Bottle,$2.89,PopBottle,SLC,Flock Stop
+WUSA,,Drinks,Pop Can,$1.99,PopCan,SLC,Flock Stop
+WUSA,,Drinks,Powerade (710ml),$3.49,Powerade710,SLC,Flock Stop
+WUSA,,Drinks,Red Bull Small,$3.49,RedBull,SLC,Flock Stop
+WUSA,,Drinks,Water Bottle,$1.79,WaterBottle,SLC,Flock Stop
+WUSA,,Hot Meals,Beef Smash Burger,$8.29,BeefBurger,SLC,The Bomber
+WUSA,,Hot Meals,Chicken Burger,$9.99,ChickenBurger,SLC,The Bomber
+WUSA,,Hot Meals,Chicken Strips,$9.99,ChickenStrip,SLC,The Bomber
+WUSA,,Hot Meals,Chicken Wrap,$9.99,ChickenWrap,SLC,The Bomber
+WUSA,,Hot Meals,Fries Large,$6.49,FriesLarge,SLC,The Bomber
+WUSA,,Hot Meals,Fries Small,$3.99,FriesSmall,SLC,The Bomber
+WUSA,,Hot Meals,Grilled Cheese,$3.99,GrilledCheese,SLC,The Bomber
+WUSA,,Hot Meals,Impossible Smash Burger,$9.99,VeggieBurger,SLC,The Bomber
+WUSA,,Hot Meals,Loaded Fries,$7.49,LoadedFries,SLC,The Bomber
+WUSA,,Hot Meals,Poutine,$8.49,Poutine,SLC,The Bomber
+WUSA,,Drinks,Pop Can,$1.79,PopCan,SLC,The Bomber
+WUSA,,Drinks,Water Bottle,$1.99,WaterBottle,SLC,The Bomber
+WUSA,,Hot Meals,Butter Chicken Poutine,$11.99,Poutine,SLC,Chaska
+WUSA,,Hot Meals,Kathi Roll,$11.29,Wrap/Shawarma,SLC,Chaska
+WUSA,,Hot Meals,Masala Fries,$5.29,Large Fries,SLC,Chaska
+WUSA,,Hot Meals,Rice Bowl,$11.99,RiceMeal,SLC,Chaska
+WUSA,,Snacks,Samosa,$2.99,Samosa,SLC,Chaska
+WUSA,,Drinks,Chai (Small),$2.99,TeaSmall/Tea,SLC,Chaska
+WUSA,,Drinks,Iced Chai (Small),$3.99,IcedTeaSmall/IcedTea,SLC,Chaska
+WUSA,,Drinks,Lassi,$5.29,Milkshake,SLC,Chaska
+WUSA,,Drinks,Pop Can,$1.99,PopCan,SLC,Chaska
+WUSA,,Drinks,Water Bottle,$1.99,WaterBottle,SLC,Chaska
+WUSA,,Snacks,Sort Serve Ice Cream,$1.99,IceCreamCone,SLC,Smarty Pants
+WUSA,,Drinks,Milk Shake,$4.99,MilkShake,SLC,Smarty Pants
+UW Food Services,Standard,Hot Meals,B.Y.O Pizza,$11.29,BYOPizza,CMH,The Market
+UW Food Services,Standard,Hot Meals,B.Y.O Pizza,$11.29,BYOPizza,REV,REVelation
+UW Food Services,Standard,Hot Meals,B.Y.O Pizza,$11.29,BYOPizza,V1,Mudie's
+UW Food Services,Standard,Hot Meals,Garlic Bread,$4.39,GarlicBread,CMH,The Market
+UW Food Services,Standard,Hot Meals,Garlic Bread,$4.39,GarlicBread,REV,REVelation
+UW Food Services,Standard,Hot Meals,Garlic Bread,$4.39,GarlicBread,V1,Mudie's
+UW Food Services,Standard,Hot Meals,B.Y.O Quesadilla,$11.99,BYOQuesadilla,CMH,The Market
+UW Food Services,Standard,Hot Meals,B.Y.O Quesadilla,$11.99,BYOQuesadilla,REV,REVelation
+UW Food Services,Standard,Hot Meals,B.Y.O Quesadilla,$11.99,BYOQuesadilla,V1,Mudie's
+UW Food Services,Standard,Cold Meals,Wedge Sandwich,$6.99,,CMH,The Market
+UW Food Services,Standard,Cold Meals,Wedge Sandwich,$6.99,,EV3,Ev3rgreen Café
+UW Food Services,Standard,Cold Meals,Wedge Sandwich,$6.99,,LIB,Browsers Café
+UW Food Services,Standard,Cold Meals,Wedge Sandwich,$6.99,,REV,REVelation
+UW Food Services,Standard,Cold Meals,Wedge Sandwich,$6.99,,SCH,South Side Marketplace
+UW Food Services,Standard,Cold Meals,Wedge Sandwich,$6.99,,V1,Mudie's
+UW Food Services,Standard,Cold Meals,Club Sandwich,$10.19,ClubSandwich/SubSandwich,CMH,The Market
+UW Food Services,Standard,Cold Meals,Club Sandwich,$10.19,ClubSandwich/SubSandwich,EV3,Ev3rgreen Café
+UW Food Services,Standard,Cold Meals,Club Sandwich,$10.19,ClubSandwich/SubSandwich,LIB,Browsers Café
+UW Food Services,Standard,Cold Meals,Club Sandwich,$10.19,ClubSandwich/SubSandwich,REV,REVelation
+UW Food Services,Standard,Cold Meals,Club Sandwich,$10.19,ClubSandwich/SubSandwich,SCH,South Side Marketplace
+UW Food Services,Standard,Cold Meals,Club Sandwich,$10.19,ClubSandwich/SubSandwich,V1,Mudie's
+UW Food Services,Standard,Cold Meals,Mini Club Sandwich,$5.19,,CMH,The Market
+UW Food Services,Standard,Cold Meals,Mini Club Sandwich,$5.19,,EV3,Ev3rgreen Café
+UW Food Services,Standard,Cold Meals,Mini Club Sandwich,$5.19,,LIB,Browsers Café
+UW Food Services,Standard,Cold Meals,Mini Club Sandwich,$5.19,,REV,REVelation
+UW Food Services,Standard,Cold Meals,Mini Club Sandwich,$5.19,,SCH,South Side Marketplace
+UW Food Services,Standard,Cold Meals,Mini Club Sandwich,$5.19,,V1,Mudie's
+UW Food Services,Standard,Cold Meals,Chicken Wrap,$9.99,,CMH,The Market
+UW Food Services,Standard,Cold Meals,Chicken Wrap,$9.99,,EV3,Ev3rgreen Café
+UW Food Services,Standard,Cold Meals,Chicken Wrap,$9.99,,LIB,Browsers Café
+UW Food Services,Standard,Cold Meals,Chicken Wrap,$9.99,,REV,REVelation
+UW Food Services,Standard,Cold Meals,Chicken Wrap,$9.99,,SCH,South Side Marketplace
+UW Food Services,Standard,Cold Meals,Chicken Wrap,$9.99,,V1,Mudie's
+UW Food Services,Standard,Cold Meals,Pasta Salad,$8.99,,CMH,The Market
+UW Food Services,Standard,Cold Meals,Pasta Salad,$8.99,,EV3,Ev3rgreen Café
+UW Food Services,Standard,Cold Meals,Pasta Salad,$8.99,,LIB,Browsers Café
+UW Food Services,Standard,Cold Meals,Pasta Salad,$8.99,,REV,REVelation
+UW Food Services,Standard,Cold Meals,Pasta Salad,$8.99,,SCH,South Side Marketplace
+UW Food Services,Standard,Cold Meals,Pasta Salad,$8.99,,V1,Mudie's
+UW Food Services,Standard,Cold Meals,Sushi Tray (California),$9.99,,CMH,The Market
+UW Food Services,Standard,Cold Meals,Sushi Tray (California),$9.99,,LIB,Browsers Café
+UW Food Services,Standard,Cold Meals,Sushi Tray (California),$9.99,,REV,REVelation
+UW Food Services,Standard,Cold Meals,Sushi Tray (California),$9.99,,SCH,South Side Marketplace
+UW Food Services,Standard,Cold Meals,Sushi Tray (California),$9.99,,V1,Mudie's
+UW Food Services,Standard,Cold Meals,B.Y.O Bowl,$15.99,BYOBowl,CMH,The Market
+UW Food Services,Standard,Cold Meals,B.Y.O Bowl,$15.99,BYOBowl,REV,REVelation
+UW Food Services,Standard,Cold Meals,B.Y.O Bowl,$15.99,BYOBowl,V1,Mudie's
+UW Food Services,Standard,Snacks,Fruit Cup,$6.69,,CMH,The Market
+UW Food Services,Standard,Snacks,Fruit Cup,$6.69,,EV3,Ev3rgreen Café
+UW Food Services,Standard,Snacks,Fruit Cup,$6.69,,LIB,Browsers Café
+UW Food Services,Standard,Snacks,Fruit Cup,$6.69,,REV,REVelation
+UW Food Services,Standard,Snacks,Fruit Cup,$6.69,,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Fruit Cup,$6.69,,V1,Mudie's
+UW Food Services,Standard,Snacks,Veggie & Dip Cup,$6.39,VegCup,CMH,The Market
+UW Food Services,Standard,Snacks,Veggie & Dip Cup,$6.39,VegCup,EV3,Ev3rgreen Café
+UW Food Services,Standard,Snacks,Veggie & Dip Cup,$6.39,VegCup,LIB,Browsers Café
+UW Food Services,Standard,Snacks,Veggie & Dip Cup,$6.39,VegCup,REV,REVelation
+UW Food Services,Standard,Snacks,Veggie & Dip Cup,$6.39,VegCup,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Veggie & Dip Cup,$6.39,VegCup,V1,Mudie's
+UW Food Services,Standard,Snacks,Croissant,$2.99,Croissant,CMH,The Market
+UW Food Services,Standard,Snacks,Croissant,$2.99,Croissant,EV3,Ev3rgreen Café
+UW Food Services,Standard,Snacks,Croissant,$2.99,Croissant,HH,Liquid Assets Café
+UW Food Services,Standard,Snacks,Croissant,$2.99,Croissant,LIB,Browsers Café
+UW Food Services,Standard,Snacks,Croissant,$2.99,Croissant,REV,REVelation
+UW Food Services,Standard,Snacks,Croissant,$2.99,Croissant,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Croissant,$2.99,Croissant,V1,Mudie's
+UW Food Services,Standard,Snacks,Big Cookie,$3.49,BigCookie,CMH,The Market
+UW Food Services,Standard,Snacks,Big Cookie,$3.49,BigCookie,EV3,Ev3rgreen Café
+UW Food Services,Standard,Snacks,Big Cookie,$3.49,BigCookie,HH,Liquid Assets Café
+UW Food Services,Standard,Snacks,Big Cookie,$3.49,BigCookie,LIB,Browsers Café
+UW Food Services,Standard,Snacks,Big Cookie,$3.49,BigCookie,REV,REVelation
+UW Food Services,Standard,Snacks,Big Cookie,$3.49,BigCookie,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Big Cookie,$3.49,BigCookie,V1,Mudie's
+UW Food Services,Standard,Snacks,Muffin,$3.49,Muffin,CMH,The Market
+UW Food Services,Standard,Snacks,Muffin,$3.49,Muffin,EV3,Ev3rgreen Café
+UW Food Services,Standard,Snacks,Muffin,$3.49,Muffin,HH,Liquid Assets Café
+UW Food Services,Standard,Snacks,Muffin,$3.49,Muffin,LIB,Browsers Café
+UW Food Services,Standard,Snacks,Muffin,$3.49,Muffin,REV,REVelation
+UW Food Services,Standard,Snacks,Muffin,$3.49,Muffin,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Muffin,$3.49,Muffin,V1,Mudie's
+UW Food Services,Standard,Snacks,Cake Slice,$4.99,CakeSlice,CMH,The Market
+UW Food Services,Standard,Snacks,Cake Slice,$4.99,CakeSlice,REV,REVelation
+UW Food Services,Standard,Snacks,Cake Slice,$4.99,CakeSlice,V1,Mudie's
+UW Food Services,Standard,Snacks,Donut,$3.29,Donut,CMH,The Market
+UW Food Services,Standard,Snacks,Donut,$3.29,Donut,EV3,Ev3rgreen Café
+UW Food Services,Standard,Snacks,Donut,$3.29,Donut,HH,Liquid Assets Café
+UW Food Services,Standard,Snacks,Donut,$3.29,Donut,LIB,Browsers Café
+UW Food Services,Standard,Snacks,Donut,$3.29,Donut,REV,REVelation
+UW Food Services,Standard,Snacks,Donut,$3.29,Donut,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Donut,$3.29,Donut,V1,Mudie's
+UW Food Services,Standard,Snacks,Rice Krispy,$3.49,RiceKrispy,CMH,The Market
+UW Food Services,Standard,Snacks,Rice Krispy,$3.49,RiceKrispy,EV3,Ev3rgreen Café
+UW Food Services,Standard,Snacks,Rice Krispy,$3.49,RiceKrispy,HH,Liquid Assets Café
+UW Food Services,Standard,Snacks,Rice Krispy,$3.49,RiceKrispy,LIB,Browsers Café
+UW Food Services,Standard,Snacks,Rice Krispy,$3.49,RiceKrispy,REV,REVelation
+UW Food Services,Standard,Snacks,Rice Krispy,$3.49,RiceKrispy,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Rice Krispy,$3.49,RiceKrispy,V1,Mudie's
+UW Food Services,Standard,Snacks,Cinnamon Bun,$4.19,CinnamonBun,CMH,The Market
+UW Food Services,Standard,Snacks,Cinnamon Bun,$4.19,CinnamonBun,EV3,Ev3rgreen Café
+UW Food Services,Standard,Snacks,Cinnamon Bun,$4.19,CinnamonBun,HH,Liquid Assets Café
+UW Food Services,Standard,Snacks,Cinnamon Bun,$4.19,CinnamonBun,LIB,Browsers Café
+UW Food Services,Standard,Snacks,Cinnamon Bun,$4.19,CinnamonBun,REV,REVelation
+UW Food Services,Standard,Snacks,Cinnamon Bun,$4.19,CinnamonBun,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Cinnamon Bun,$4.19,CinnamonBun,V1,Mudie's
+UW Food Services,Standard,Snacks,Yogurt Cup,$2.99,YogurtCup,,
+UW Food Services,Standard,Snacks,Fruit Loops,$3.59,FruitLoops,,
+UW Food Services,Standard,Snacks,Frosted Flakes,$3.59,FrostedFlakes,,
+UW Food Services,Standard,Snacks,Kraft Dinner Cup,$4.19,KraftDinnerCup,,
+UW Food Services,Standard,Snacks,Noodle Bowl,$4.79,NoodleBowl,,
+UW Food Services,Standard,Snacks,Nutrigrain Bar,$2.39,NutriBar,CMH,The Market
+UW Food Services,Standard,Snacks,Nutrigrain Bar,$2.39,NutriBar,EV3,Ev3rgreen Café
+UW Food Services,Standard,Snacks,Nutrigrain Bar,$2.39,NutriBar,HH,Liquid Assets Café
+UW Food Services,Standard,Snacks,Nutrigrain Bar,$2.39,NutriBar,LIB,Browsers Café
+UW Food Services,Standard,Snacks,Nutrigrain Bar,$2.39,NutriBar,REV,REVelation
+UW Food Services,Standard,Snacks,Nutrigrain Bar,$2.39,NutriBar,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Nutrigrain Bar,$2.39,NutriBar,V1,Mudie's
+UW Food Services,Standard,Snacks,Ice Cream Sandwich,$3.39,IceSandwich,,
+UW Food Services,Standard,Snacks,Ice Cream Drumstick,$4.59,IceDrum,,
+UW Food Services,Standard,Snacks,Ice Pop,$3.49,IcePop,,
+UW Food Services,Standard,Snacks,Chip Bag,$2.29,ChipBag,CMH,The Market
+UW Food Services,Standard,Snacks,Chip Bag,$2.29,ChipBag,EV3,Ev3rgreen Café
+UW Food Services,Standard,Snacks,Chip Bag,$2.29,ChipBag,HH,Liquid Assets Café
+UW Food Services,Standard,Snacks,Chip Bag,$2.29,ChipBag,LIB,Browsers Café
+UW Food Services,Standard,Snacks,Chip Bag,$2.29,ChipBag,REV,REVelation
+UW Food Services,Standard,Snacks,Chip Bag,$2.29,ChipBag,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Chip Bag,$2.29,ChipBag,V1,Mudie's
+UW Food Services,Standard,Snacks,Danish,$4.19,,CMH,The Market
+UW Food Services,Standard,Snacks,Danish,$4.19,,EV3,Ev3rgreen Café
+UW Food Services,Standard,Snacks,Danish,$4.19,,HH,Liquid Assets Café
+UW Food Services,Standard,Snacks,Danish,$4.19,,LIB,Browsers Café
+UW Food Services,Standard,Snacks,Danish,$4.19,,REV,REVelation
+UW Food Services,Standard,Snacks,Danish,$4.19,,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Danish,$4.19,,V1,Mudie's
+UW Food Services,Standard,Snacks,Banana Bread,$4.99,,CMH,The Market
+UW Food Services,Standard,Snacks,Banana Bread,$4.99,,EV3,Ev3rgreen Café
+UW Food Services,Standard,Snacks,Banana Bread,$4.99,,HH,Liquid Assets Café
+UW Food Services,Standard,Snacks,Banana Bread,$4.99,,LIB,Browsers Café
+UW Food Services,Standard,Snacks,Banana Bread,$4.99,,REV,REVelation
+UW Food Services,Standard,Snacks,Banana Bread,$4.99,,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Banana Bread,$4.99,,V1,Mudie's
+UW Food Services,Standard,Snacks,Bagel,$2.49,,CMH,The Market
+UW Food Services,Standard,Snacks,Bagel,$2.49,,EV3,Ev3rgreen Café
+UW Food Services,Standard,Snacks,Bagel,$2.49,,HH,Liquid Assets Café
+UW Food Services,Standard,Snacks,Bagel,$2.49,,LIB,Browsers Café
+UW Food Services,Standard,Snacks,Bagel,$2.49,,REV,REVelation
+UW Food Services,Standard,Snacks,Bagel,$2.49,,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Bagel,$2.49,,V1,Mudie's
+UW Food Services,Standard,Snacks,Bagel w/ Cream Cheese,$3.49,,CMH,The Market
+UW Food Services,Standard,Snacks,Bagel w/ Cream Cheese,$3.49,,EV3,Ev3rgreen Café
+UW Food Services,Standard,Snacks,Bagel w/ Cream Cheese,$3.49,,HH,Liquid Assets Café
+UW Food Services,Standard,Snacks,Bagel w/ Cream Cheese,$3.49,,LIB,Browsers Café
+UW Food Services,Standard,Snacks,Bagel w/ Cream Cheese,$3.49,,REV,REVelation
+UW Food Services,Standard,Snacks,Bagel w/ Cream Cheese,$3.49,,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Bagel w/ Cream Cheese,$3.49,,V1,Mudie's
+UW Food Services,Standard,Snacks,Apple,$1.00,,CMH,The Market
+UW Food Services,Standard,Snacks,Apple,$1.00,,ML,ML's Diner
+UW Food Services,Standard,Snacks,Apple,$1.00,,REV,REVelation
+UW Food Services,Standard,Snacks,Apple,$1.00,,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Apple,$1.00,,V1,Mudie's
+UW Food Services,Standard,Snacks,Banana,$1.00,,CMH,The Market
+UW Food Services,Standard,Snacks,Banana,$1.00,,ML,ML's Diner
+UW Food Services,Standard,Snacks,Banana,$1.00,,REV,REVelation
+UW Food Services,Standard,Snacks,Banana,$1.00,,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Banana,$1.00,,V1,Mudie's
+UW Food Services,Standard,Snacks,Orange,$1.00,,CMH,The Market
+UW Food Services,Standard,Snacks,Orange,$1.00,,ML,ML's Diner
+UW Food Services,Standard,Snacks,Orange,$1.00,,REV,REVelation
+UW Food Services,Standard,Snacks,Orange,$1.00,,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Orange,$1.00,,V1,Mudie's
+UW Food Services,Standard,Snacks,Pringle Can,$2.89,,CMH,The Market
+UW Food Services,Standard,Snacks,Pringle Can,$2.89,,EV3,Ev3rgreen Café
+UW Food Services,Standard,Snacks,Pringle Can,$2.89,,HH,Liquid Assets Café
+UW Food Services,Standard,Snacks,Pringle Can,$2.89,,LIB,Browsers Café
+UW Food Services,Standard,Snacks,Pringle Can,$2.89,,REV,REVelation
+UW Food Services,Standard,Snacks,Pringle Can,$2.89,,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Pringle Can,$2.89,,V1,Mudie's
+UW Food Services,Standard,Snacks,Pizza Bun,$4.19,,CMH,The Market
+UW Food Services,Standard,Snacks,Pizza Bun,$4.19,,EV3,Ev3rgreen Café
+UW Food Services,Standard,Snacks,Pizza Bun,$4.19,,HH,Liquid Assets Café
+UW Food Services,Standard,Snacks,Pizza Bun,$4.19,,LIB,Browsers Café
+UW Food Services,Standard,Snacks,Pizza Bun,$4.19,,REV,REVelation
+UW Food Services,Standard,Snacks,Pizza Bun,$4.19,,SCH,South Side Marketplace
+UW Food Services,Standard,Snacks,Pizza Bun,$4.19,,V1,Mudie's
+UW Food Services,Standard,Drinks,Milk (237ml),$2.59,Milk237,CMH,The Market
+UW Food Services,Standard,Drinks,Milk (237ml),$2.59,Milk237,EV3,Ev3rgreen Café
+UW Food Services,Standard,Drinks,Milk (237ml),$2.59,Milk237,HH,Liquid Assets Café
+UW Food Services,Standard,Drinks,Milk (237ml),$2.59,Milk237,LIB,Browsers Café
+UW Food Services,Standard,Drinks,Milk (237ml),$2.59,Milk237,ML,ML's Diner
+UW Food Services,Standard,Drinks,Milk (237ml),$2.59,Milk237,REV,REVelation
+UW Food Services,Standard,Drinks,Milk (237ml),$2.59,Milk237,SCH,South Side Marketplace
+UW Food Services,Standard,Drinks,Milk (237ml),$2.59,Milk237,V1,Mudie's
+UW Food Services,Standard,Drinks,Milk (473ml),$3.39,Milk473,CMH,The Market
+UW Food Services,Standard,Drinks,Milk (473ml),$3.39,Milk473,EV3,Ev3rgreen Café
+UW Food Services,Standard,Drinks,Milk (473ml),$3.39,Milk473,HH,Liquid Assets Café
+UW Food Services,Standard,Drinks,Milk (473ml),$3.39,Milk473,LIB,Browsers Café
+UW Food Services,Standard,Drinks,Milk (473ml),$3.39,Milk473,ML,ML's Diner
+UW Food Services,Standard,Drinks,Milk (473ml),$3.39,Milk473,REV,REVelation
+UW Food Services,Standard,Drinks,Milk (473ml),$3.39,Milk473,SCH,South Side Marketplace
+UW Food Services,Standard,Drinks,Milk (473ml),$3.39,Milk473,V1,Mudie's
+UW Food Services,Standard,Drinks,Monster Energy,$5.59,Monster,CMH,The Market
+UW Food Services,Standard,Drinks,Monster Energy,$5.59,Monster,REV,REVelation
+UW Food Services,Standard,Drinks,Monster Energy,$5.59,Monster,V1,Mudie's
+UW Food Services,Standard,Drinks,Pop Bottle,$3.39,PopBottle,CMH,The Market
+UW Food Services,Standard,Drinks,Pop Bottle,$3.39,PopBottle,EV3,Ev3rgreen Café
+UW Food Services,Standard,Drinks,Pop Bottle,$3.39,PopBottle,HH,Liquid Assets Café
+UW Food Services,Standard,Drinks,Pop Bottle,$3.39,PopBottle,LIB,Browsers Café
+UW Food Services,Standard,Drinks,Pop Bottle,$3.39,PopBottle,ML,ML's Diner
+UW Food Services,Standard,Drinks,Pop Bottle,$3.39,PopBottle,REV,REVelation
+UW Food Services,Standard,Drinks,Pop Bottle,$3.39,PopBottle,SCH,South Side Marketplace
+UW Food Services,Standard,Drinks,Pop Bottle,$3.39,PopBottle,V1,Mudie's
+UW Food Services,Standard,Drinks,Pop Can,$2.69,PopCan,CMH,The Market
+UW Food Services,Standard,Drinks,Pop Can,$2.69,PopCan,EV3,Ev3rgreen Café
+UW Food Services,Standard,Drinks,Pop Can,$2.69,PopCan,HH,Liquid Assets Café
+UW Food Services,Standard,Drinks,Pop Can,$2.69,PopCan,LIB,Browsers Café
+UW Food Services,Standard,Drinks,Pop Can,$2.69,PopCan,ML,ML's Diner
+UW Food Services,Standard,Drinks,Pop Can,$2.69,PopCan,REV,REVelation
+UW Food Services,Standard,Drinks,Pop Can,$2.69,PopCan,SCH,South Side Marketplace
+UW Food Services,Standard,Drinks,Pop Can,$2.69,PopCan,V1,Mudie's
+UW Food Services,Standard,Drinks,Powerade (591ml),$4.39,Powerade591,CMH,The Market
+UW Food Services,Standard,Drinks,Powerade (591ml),$4.39,Powerade591,REV,REVelation
+UW Food Services,Standard,Drinks,Powerade (591ml),$4.39,Powerade591,V1,Mudie's
+UW Food Services,Standard,Drinks,Powerade (710ml),$5.39,Powerade710,CMH,The Market
+UW Food Services,Standard,Drinks,Powerade (710ml),$5.39,Powerade710,REV,REVelation
+UW Food Services,Standard,Drinks,Powerade (710ml),$5.39,Powerade710,V1,Mudie's
+UW Food Services,Standard,Drinks,Water Bottle,$2.19,WaterBottle,CMH,The Market
+UW Food Services,Standard,Drinks,Water Bottle,$2.19,WaterBottle,EV3,Ev3rgreen Café
+UW Food Services,Standard,Drinks,Water Bottle,$2.19,WaterBottle,HH,Liquid Assets Café
+UW Food Services,Standard,Drinks,Water Bottle,$2.19,WaterBottle,LIB,Browsers Café
+UW Food Services,Standard,Drinks,Water Bottle,$2.19,WaterBottle,ML,ML's Diner
+UW Food Services,Standard,Drinks,Water Bottle,$2.19,WaterBottle,REV,REVelation
+UW Food Services,Standard,Drinks,Water Bottle,$2.19,WaterBottle,SCH,South Side Marketplace
+UW Food Services,Standard,Drinks,Water Bottle,$2.19,WaterBottle,V1,Mudie's
+UW Food Services,Standard,Drinks,Small Coffee (12oz),$2.45,,CMH,The Market
+UW Food Services,Standard,Drinks,Small Coffee (12oz),$2.45,,EV3,Ev3rgreen Café
+UW Food Services,Standard,Drinks,Small Coffee (12oz),$2.45,,HH,Liquid Assets Café
+UW Food Services,Standard,Drinks,Small Coffee (12oz),$2.45,,LIB,Browsers Café
+UW Food Services,Standard,Drinks,Small Coffee (12oz),$2.45,,REV,REVelation
+UW Food Services,Standard,Drinks,Small Coffee (12oz),$2.45,,SCH,South Side Marketplace
+UW Food Services,Standard,Drinks,Small Coffee (12oz),$2.45,,V1,Mudie's
+UW Food Services,Standard,Drinks,Medium Coffee (16oz),$2.85,,CMH,The Market
+UW Food Services,Standard,Drinks,Medium Coffee (16oz),$2.85,,EV3,Ev3rgreen Café
+UW Food Services,Standard,Drinks,Medium Coffee (16oz),$2.85,,HH,Liquid Assets Café
+UW Food Services,Standard,Drinks,Medium Coffee (16oz),$2.85,,LIB,Browsers Café
+UW Food Services,Standard,Drinks,Medium Coffee (16oz),$2.85,,REV,REVelation
+UW Food Services,Standard,Drinks,Medium Coffee (16oz),$2.85,,SCH,South Side Marketplace
+UW Food Services,Standard,Drinks,Medium Coffee (16oz),$2.85,,V1,Mudie's
+UW Food Services,Standard,Drinks,Tea (12oz),$2.45,,CMH,The Market
+UW Food Services,Standard,Drinks,Tea (12oz),$2.45,,EV3,Ev3rgreen Café
+UW Food Services,Standard,Drinks,Tea (12oz),$2.45,,HH,Liquid Assets Café
+UW Food Services,Standard,Drinks,Tea (12oz),$2.45,,LIB,Browsers Café
+UW Food Services,Standard,Drinks,Tea (12oz),$2.45,,REV,REVelation
+UW Food Services,Standard,Drinks,Tea (12oz),$2.45,,SCH,South Side Marketplace
+UW Food Services,Standard,Drinks,Tea (12oz),$2.45,,V1,Mudie's
+UW Food Services,Standard,Drinks,Tea (16oz),$2.85,,CMH,The Market
+UW Food Services,Standard,Drinks,Tea (16oz),$2.85,,EV3,Ev3rgreen Café
+UW Food Services,Standard,Drinks,Tea (16oz),$2.85,,HH,Liquid Assets Café
+UW Food Services,Standard,Drinks,Tea (16oz),$2.85,,LIB,Browsers Café
+UW Food Services,Standard,Drinks,Tea (16oz),$2.85,,REV,REVelation
+UW Food Services,Standard,Drinks,Tea (16oz),$2.85,,SCH,South Side Marketplace
+UW Food Services,Standard,Drinks,Tea (16oz),$2.85,,V1,Mudie's
+UW Food Services,Standard,Drinks,Minute Maid,$3.29,,CMH,The Market
+UW Food Services,Standard,Drinks,Minute Maid,$3.29,,EV3,Ev3rgreen Café
+UW Food Services,Standard,Drinks,Minute Maid,$3.29,,HH,Liquid Assets Café
+UW Food Services,Standard,Drinks,Minute Maid,$3.29,,LIB,Browsers Café
+UW Food Services,Standard,Drinks,Minute Maid,$3.29,,ML,ML's Diner
+UW Food Services,Standard,Drinks,Minute Maid,$3.29,,REV,REVelation
+UW Food Services,Standard,Drinks,Minute Maid,$3.29,,SCH,South Side Marketplace
+UW Food Services,Standard,Drinks,Minute Maid,$3.29,,V1,Mudie's
+UW Food Services,,Hot Meals,Pasta Dish,$10.99,,SCH,The Pasta Lab
+UW Food Services,,Hot Meals,Noodle Bowl,$12.99,,SCH,The Pasta Lab
+UW Food Services,,Hot Meals,Signature Soup (12oz),$9.29,,,Liquid Assets Café
+UW Food Services,,Hot Meals,Sandwich Melt,$10.19,,,Liquid Assets Café
+UW Food Services,,Hot Meals,Paninis,$10.19,,,Liquid Assets Café
+UW Food Services,,Hot Meals,Bagel w/ Egg & Cheese,$5.49,,,Liquid Assets Café
+UW Food Services,,Snacks,Fruit Cup,$1.69,,,Liquid Assets Café
+UW Food Services,,Snacks,Hummus Cup,$4.59,,,Liquid Assets Café
+UW Food Services,,Hot Meals,Daily Soup (12oz),$5.99,,,Ev3rgreen Café
+UW Food Services,,Hot Meals,Breakfast Bagel,$6.99,,,Ev3rgreen Café
+UW Food Services,,Hot Meals,Breakfast Wrap,$7.49,,,Ev3rgreen Café
+UW Food Services,,Hot Meals,Signature Salad,$12.99,,,Ev3rgreen Café
+UW Food Services,,Hot Meals,Panini,$10.99,,,Ev3rgreen Café
+UW Food Services,,Drinks,Hot Chocolate Small,$4.25,,,Ev3rgreen Café
+UW Food Services,,Drinks,Hot Chocolate Medium,$4.45,,,Ev3rgreen Café
+UW Food Services,,Drinks,Hot Hocholate Large,$4.65,,,Ev3rgreen Café
+UW Food Services,,Drinks,Iced Coffee Medium,$3.59,,,Ev3rgreen Café
+UW Food Services,,Drinks,Iced Tea Medium,$3.99,,,Ev3rgreen Café
+UW Food Services,,Hot Meals,Bagel w/ Egg and Cheese,$5.49,BreakfastBagel,ML,ML's Diner
+UW Food Services,,Hot Meals,Bagel w/ Egg and Cheese and extra,$6.19,BreakfastBagel,ML,ML's Diner
+UW Food Services,,Hot Meals,The Cluck Chicken Sandwich,$9.99,,ML,ML's Diner
+UW Food Services,,Hot Meals,Regular Fries,$4.59,,ML,ML's Diner
+UW Food Services,,Hot Meals,Large Fries,$5.29,,ML,ML's Diner
+UW Food Services,,Hot Meals,Loaded Fries,$7.59,,ML,ML's Diner
+UW Food Services,,Hot Meals,Poutine,$7.59,,ML,ML's Diner
+UW Food Services,,Snacks,Bagel,$2.49,,ML,ML's Diner
+UW Food Services,,Drinks,Pop Can,$1.00,,ML,ML's Diner
+UW Food Services,,Drinks,Water Bottle,$1.00,,ML,ML's Diner
+UW Food Services,,Drinks,MilkShake,$6.99,,ML,ML's Diner
+UW Food Services,,Hot Meals,Pasta Bowl,$13.69,,,Village 1
+UW Food Services,,Hot Meals,BYO Bowl,$15.99,,,Village 1
+UW Food Services,,Hot Meals,veggie burger,$9.49,,,Village 1
+UW Food Services,,Hot Meals,warrior burger,$9.49,beef,,Village 1
+UW Food Services,,Hot Meals,chicken your way,$10.99,,,Village 1
+UW Food Services,,Hot Meals,fries regular,$4.59,,,Village 1
+UW Food Services,,Hot Meals,fries large,$5.29,,,Village 1
+UW Food Services,,Hot Meals,poutine regular,$7.59,,,Village 1
+UW Food Services,,Hot Meals,poutine large,$8.99,,,Village 1
+UW Food Services,,Hot Meals,pizza personal,$12.00,,,Village 1
+UW Food Services,,Drinks,smoothie,$5.99,,,Village 1
+UW Food Services,,Hot Meals,Noodle Bowl,$13.69,,,REV
+UW Food Services,,Hot Meals,chicken your way,$10.99,,,REV
+UW Food Services,,Hot Meals,fries regular,$4.59,,,REV
+UW Food Services,,Hot Meals,fries large,$5.29,,,REV
+UW Food Services,,Hot Meals,Grilled Cheese,$7.99,,,REV
+UW Food Services,,Hot Meals,Grilled Cheese w/ Bacon,$8.99,,,REV
+UW Food Services,,Hot Meals,Tuna Sandwich,$10.59,,,REV
+UW Food Services,,Hot Meals,Vegetarian Alt Sandwich,$8.99,,,REV
+UW Food Services,,Drinks,smoothie,$5.99,,,REV
+UW Food Services,,Hot Meals,Hot Plate Meal,$10.99,,SLC,Brubakers
+UW Food Services,,Hot Meals,Channa Fries,$8.99,Loaded,SLC,Brubakers
+Chains,Chain,Hot Meals,Pizza Slice,$5.29,Pizza Slice,"SCH, SLC, HH, EIT",Pizza Pizza
+Chains,Chain,Hot Meals,Burrito,$11.99,Wrap,"SCH, SLC, HH, EIT",Quesada
+Chains,Chain,Snacks,Taco,$4.99,,"SCH, SLC, HH, EIT",Quesada
+Chains,Chain,Snacks,mini Nachos,$6.49,,"SCH, SLC, HH, EIT",Quesada
+Chains,Chain,Hot Meals,Shawarma Wrap,$12.59,,"SCH, SLC",Shawarma Hub
+Chains,Chain,Hot Meals,Shawarma Large Box,$15.59,,"SCH, SLC",Shawarma Hub
+Chains,Chain,Hot Meals,Shawarma Small Box,$12.59,,"SCH, SLC",Shawarma Hub
+Chains,Chain,Hot Meals,Shawarma Fries,$11.59,,"SCH, SLC",Shawarma Hub
+Chains,Chain,Hot Meals,Fries Small,$4.59,,"SCH, SLC",Shawarma Hub
+Chains,Chain,Hot Meals,Fries Large,$5.29,,"SCH, SLC",Shawarma Hub
+Chains,Chain,Hot Meals,Large Salad,$8.89,,"SCH, SLC",Shawarma Hub
+Chains,Chain,Hot Meals,Shawarma Wrap,$12.59,,"SCH, SLC",Shawarma Hub
+Student Societies,,Cold Meals,Pasta Salad,$5.50,,B1,SciSoc
+Student Societies,,Cold Meals,Wrap,$6.50,,B1,SciSoc
+Student Societies,,Cold Meals,Chicken Burger,$7.99,,B1,SciSoc
+Student Societies,,Cold Meals,Sub Sandwich,$6.95,,B1,SciSoc
+Student Societies,,Cold Meals,Wedge Sandwich,$5.95,,B1,SciSoc
+Student Societies,,Snacks,Samosa,$1.75,Samosa,B1,SciSoc
+Student Societies,,Snacks,Donut,$1.50,,B1,SciSoc
+Student Societies,,Snacks,Cookie,$1.50,,B1,SciSoc
+Student Societies,,Snacks,Muffin,$1.50,,B1,SciSoc
+Student Societies,,Snacks,Croissant,$2.00,,B1,SciSoc
+Student Societies,,Drinks,Small Coffee,$1.50,,B1,SciSoc
+Student Societies,,Drinks,Medium Coffee,$1.75,,B1,SciSoc
+Student Societies,,Drinks,Large Coffee,$2.00,,B1,SciSoc
+Student Societies,,Drinks,Iced Tea,$1.50,,B1,SciSoc
+Student Societies,,Drinks,Iced Coffee,$2.00,,B1,SciSoc
+Student Societies,,Drinks,Gatorade,$2.50,,B1,SciSoc
+Student Societies,,Drinks,Monster,$3.00,,B1,SciSoc
+Student Societies,,Drinks,Red Bull,$3.00,,B1,SciSoc
+Student Societies,,Drinks,Celsius,$3.00,,B1,SciSoc
+Student Societies,,Drinks,Pop Can,$1.33,,B1,SciSoc
+Student Societies,,Drinks,Water Bottle,$0.89,,B1,SciSoc
+Student Societies,,Drinks,Oasis Juice,$1.50,,B1,SciSoc
+Student Societies,,Snacks,Chip Bag,$1.25,,ARTS STUDENT UNION,Tuck Shop
+Student Societies,,Snacks,Ramen Cup,$2.50,,ARTS STUDENT UNION,Tuck Shop
+Student Societies,,Snacks,Goldfish,$1.25,,ARTS STUDENT UNION,Tuck Shop
+Student Societies,,Drinks,Coffee - Size 12 ounce - small,$1.35,,AL,ASU
+Student Societies,,Drinks,Gatorade,$2.49,,AL,ASU
+Student Societies,,Drinks,Monster,$2.99,,AL,ASU
+Student Societies,,Drinks,Red Bull,$2.99,,AL,ASU
+Student Societies,,Drinks,Pop Can,$0.99,,AL,ASU
+Student Societies,,Drinks,Oasis Juice,$1.49,,AL,ASU
+Student Societies,,Drinks,Juice Box,$1.25,,AL,ASU
+Student Societies,,Hot Meals,Microwavable Rice Dish,$4.25,MicrowaveRice,,(ES Coffee Shop) Environment Students' Society
+Student Societies,,Snacks,Danish,$2.25,,,(ES Coffee Shop) Environment Students' Society
+Student Societies,,Snacks,Cinnamon Bun,$2.25,,,(ES Coffee Shop) Environment Students' Society
+Student Societies,,Snacks,Brownies,$2.00,,,(ES Coffee Shop) Environment Students' Society
+Student Societies,,Snacks,Cookie,$2.00,,,(ES Coffee Shop) Environment Students' Society
+Student Societies,,Drinks,Coffee - Small,$1.50,,,(ES Coffee Shop) Environment Students' Society
+Student Societies,,Drinks,Iced Coiffee,$1.50,,,(ES Coffee Shop) Environment Students' Society
+Student Societies,,Drinks,Arizona Tea,$1.75,,,(ES Coffee Shop) Environment Students' Society
+Student Societies,,Drinks,Tea,$1.50,,,(ES Coffee Shop) Environment Students' Society
+Student Societies,,Hot Meals,Breakfast Bagel,$4.49,BreakfastBagel,PSE,EngSoc
+Student Societies,,Hot Meals,Breakfast Bagel,$4.49,BreakfastBagel,CPH,EngSoc
+Student Societies,,Hot Meals,Breakfast Croissant,$6.49,BreakfastCroissant,PSE,EngSoc
+Student Societies,,Hot Meals,Breakfast Croissant,$6.49,BreakfastCroissant,CPH,EngSoc
+Student Societies,,Hot Meals,Breakfast Wrap,$5.49,BreakfastWrap,PSE,EngSoc
+Student Societies,,Hot Meals,Breakfast Wrap,$5.49,BreakfastWrap,CPH,EngSoc
+Student Societies,,Hot Meals,Microwavable Rice Meal,$7.99,MicrowaveRice,PSE,EngSoc
+Student Societies,,Hot Meals,Microwavable Rice Meal,$7.99,MicrowaveRice,CPH,EngSoc
+Student Societies,,Hot Meals,Pizza Slice,$3.99,PizzaSlice,PSE,EngSoc
+Student Societies,,Hot Meals,Pizza Slice,$3.99,PizzaSlice,CPH,EngSoc
+Student Societies,,Hot Meals,Shawarma,$6.99,Wrap/Shawarma,PSE,EngSoc
+Student Societies,,Hot Meals,Shawarma,$6.99,Wrap/Shawarma,CPH,EngSoc
+Student Societies,,Hot Meals,Soup of the Day,$5.79,SoupDay,PSE,EngSoc
+Student Societies,,Hot Meals,Soup of the Day,$5.79,SoupDay,CPH,EngSoc
+Student Societies,,Cold Meals,Garden Salad (Small),$5.49,SaladSmall,PSE,EngSoc
+Student Societies,,Cold Meals,Garden Salad (Small),$5.49,SaladSmall,CPH,EngSoc
+Student Societies,,Cold Meals,Garden Salad (Large),$6.99,SaladLarge,PSE,EngSoc
+Student Societies,,Cold Meals,Garden Salad (Large),$6.99,SaladLarge,CPH,EngSoc
+Student Societies,,Cold Meals,Salad Bowl,$7.99,SaladBowl,PSE,EngSoc
+Student Societies,,Cold Meals,Salad Bowl,$7.99,SaladBowl,CPH,EngSoc
+Student Societies,,Cold Meals,Assorted Wraps,$7.49,Wrap,PSE,EngSoc
+Student Societies,,Cold Meals,Assorted Wraps,$7.49,Wrap,CPH,EngSoc
+Student Societies,,Cold Meals,Falafel Pita,$6.99,Wrap,PSE,EngSoc
+Student Societies,,Cold Meals,Falafel Pita,$6.99,Wrap,CPH,EngSoc
+Student Societies,,Cold Meals,6 inch Sub Sandwich,$5.49,SubSandwichHalf,PSE,EngSoc
+Student Societies,,Cold Meals,6 inch Sub Sandwich,$5.49,SubSandwichHalf,CPH,EngSoc
+Student Societies,,Cold Meals,12 inch Sandwich Subs,$7.99,SubSandwich,PSE,EngSoc
+Student Societies,,Cold Meals,12 inch Sandwich Subs,$7.99,SubSandwich,CPH,EngSoc
+Student Societies,,Cold Meals,Wedge Sandwich,$5.99,WedgeSandwich,PSE,EngSoc
+Student Societies,,Cold Meals,Wedge Sandwich,$5.99,WedgeSandwich,CPH,EngSoc
+Student Societies,,Snacks,Hummus,$3.99,Hummus,PSE,EngSoc
+Student Societies,,Snacks,Hummus,$3.99,Hummus,CPH,EngSoc
+Student Societies,,Snacks,Veggies and Dip,$5.99,VegDip,PSE,EngSoc
+Student Societies,,Snacks,Veggies and Dip,$5.99,VegDip,CPH,EngSoc
+Student Societies,,Snacks,Samosa,$2.49,Samosa,PSE,EngSoc
+Student Societies,,Snacks,Samosa,$2.49,Samosa,CPH,EngSoc
+Student Societies,,Snacks,Chocolate Bar,$2.95,ChocolateBar,PSE,EngSoc
+Student Societies,,Snacks,Chocolate Bar,$2.95,ChocolateBar,CPH,EngSoc
+Student Societies,,Snacks,Chip Bag,$1.99,ChipBag,PSE,EngSoc
+Student Societies,,Snacks,Chip Bag,$1.99,ChipBag,CPH,EngSoc
+Student Societies,,Snacks,Noodle Bowls,$3.49,RamenCup,PSE,EngSoc
+Student Societies,,Snacks,Noodle Bowls,$3.49,RamenCup,CPH,EngSoc
+Student Societies,,Snacks,Pringles,$2.19,Pringles,PSE,EngSoc
+Student Societies,,Snacks,Pringles,$2.19,Pringles,CPH,EngSoc
+Student Societies,,Snacks,Cookie Large,$2.49,CookieLarge,PSE,EngSoc
+Student Societies,,Snacks,Cookie Large,$2.49,CookieLarge,CPH,EngSoc
+Student Societies,,Snacks,Cookie Small,$1.49,CookieSmall,PSE,EngSoc
+Student Societies,,Snacks,Cookie Small,$1.49,CookieSmall,CPH,EngSoc
+Student Societies,,Snacks,Muffin,$2.49,Muffin,PSE,EngSoc
+Student Societies,,Snacks,Muffin,$2.49,Muffin,CPH,EngSoc
+Student Societies,,Snacks,Brownie,$2.15,Brownie,PSE,EngSoc
+Student Societies,,Snacks,Brownie,$2.15,Brownie,CPH,EngSoc
+Student Societies,,Snacks,Croissant,$2.99,Croissant,PSE,EngSoc
+Student Societies,,Snacks,Croissant,$2.99,Croissant,CPH,EngSoc
+Student Societies,,Snacks,Danish,$3.49,Danish,PSE,EngSoc
+Student Societies,,Snacks,Danish,$3.49,Danish,CPH,EngSoc
+Student Societies,,Snacks,Cinnamon Bun,$3.99,CinnamonBun,PSE,EngSoc
+Student Societies,,Snacks,Cinnamon Bun,$3.99,CinnamonBun,CPH,EngSoc
+Student Societies,,Snacks,Donut,$1.79,Donut,PSE,EngSoc
+Student Societies,,Snacks,Donut,$1.79,Donut,CPH,EngSoc
+Student Societies,,Snacks,Rice Crispy,$2.49,RiceCrispy,PSE,EngSoc
+Student Societies,,Snacks,Rice Crispy,$2.49,RiceCrispy,CPH,EngSoc
+Student Societies,,Snacks,Fruit Cup,$2.99,FruitCup,PSE,EngSoc
+Student Societies,,Snacks,Fruit Cup,$2.99,FruitCup,CPH,EngSoc
+Student Societies,,Snacks,Ice Cream Drumstick,$3.09,IceCreamCone,PSE,EngSoc
+Student Societies,,Snacks,Ice Cream Drumstick,$3.09,IceCreamCone,CPH,EngSoc
+Student Societies,,Snacks,Ice Cream Sandwich,$2.19,IceCreamSandwich,PSE,EngSoc
+Student Societies,,Snacks,Ice Cream Sandwich,$2.19,IceCreamSandwich,CPH,EngSoc
+Student Societies,,Snacks,Jamaican Patty,$2.99,JamaicanPatty,PSE,EngSoc
+Student Societies,,Snacks,Jamaican Patty,$2.99,JamaicanPatty,CPH,EngSoc
+Student Societies,,Snacks,Yogurt Cup,$1.99,YogurtCup,PSE,EngSoc
+Student Societies,,Snacks,Yogurt Cup,$1.99,YogurtCup,CPH,EngSoc
+Student Societies,,Snacks,Ice Pop,$1.69,IcePop,PSE,EngSoc
+Student Societies,,Snacks,Ice Pop,$1.69,IcePop,CPH,EngSoc
+Student Societies,,Drinks,Small Coffee,$1.99,CoffeeSmall,PSE,EngSoc
+Student Societies,,Drinks,Small Coffee,$1.99,CoffeeSmall,CPH,EngSoc
+Student Societies,,Drinks,Medium Coffee,$2.29,CoffeeMedium,PSE,EngSoc
+Student Societies,,Drinks,Medium Coffee,$2.29,CoffeeMedium,CPH,EngSoc
+Student Societies,,Drinks,Large Coffee,$2.49,CoffeeLarge,PSE,EngSoc
+Student Societies,,Drinks,Large Coffee,$2.49,CoffeeLarge,CPH,EngSoc
+Student Societies,,Drinks,Medium Tea,$1.39,TeaMedium/Tea,PSE,EngSoc
+Student Societies,,Drinks,Medium Tea,$1.39,TeaMedium/Tea,CPH,EngSoc
+Student Societies,,Drinks,Medium Hot Chocolate,$1.39,HotChocolateMedium/HotChocolate,PSE,EngSoc
+Student Societies,,Drinks,Medium Hot Chocolate,$1.39,HotChocolateMedium/HotChocolate,CPH,EngSoc
+Student Societies,,Drinks,Medium Iced Coffee,$2.69,IcedCoffeeMedium/IcedCoffee,PSE,EngSoc
+Student Societies,,Drinks,Medium Iced Coffee,$2.69,IcedCoffeeMedium/IcedCoffee,CPH,EngSoc
+Student Societies,,Drinks,Red Bull,$3.99,RedBull,PSE,EngSoc
+Student Societies,,Drinks,Red Bull,$3.99,RedBull,CPH,EngSoc
+Student Societies,,Drinks,WaterBottle,$0.99,WaterBottle,PSE,EngSoc
+Student Societies,,Drinks,WaterBottle,$0.99,WaterBottle,CPH,EngSoc
+Student Societies,,Drinks,Oasis Juice,$1.99,OasisJuice,PSE,EngSoc
+Student Societies,,Drinks,Oasis Juice,$1.99,OasisJuice,CPH,EngSoc
+Student Societies,,Drinks,Gatorade (591ml),$2.89,Gatorade591,PSE,EngSoc
+Student Societies,,Drinks,Gatorade (591ml),$2.89,Gatorade591,CPH,EngSoc
+Student Societies,,Drinks,Monster Energy Drink (355ml),$3.99,Monster,PSE,EngSoc
+Student Societies,,Drinks,Monster Energy Drink (355ml),$3.99,Monster,CPH,EngSoc
+Student Societies,,Drinks,Celsius,$3.99,Celsius,PSE,EngSoc
+Student Societies,,Drinks,Celsius,$3.99,Celsius,CPH,EngSoc
+Student Societies,,Drinks,Pop Can,$1.49,PopCan,PSE,EngSoc
+Student Societies,,Drinks,Pop Can,$1.49,PopCan,CPH,EngSoc
+Student Societies,,Drinks,Pop Bottle,$2.79,PopBottle,PSE,EngSoc
+Student Societies,,Drinks,Pop Bottle,$2.79,PopBottle,CPH,EngSoc
+Student Societies,,Drinks,Milk 237ml,$1.89,Milk237,PSE,EngSoc
+Student Societies,,Drinks,Milk 237ml,$1.89,Milk237,CPH,EngSoc
+Student Societies,,Drinks,Milk 473ml,$2.49,Milk473,PSE,EngSoc
+Student Societies,,Drinks,Milk 473ml,$2.49,Milk473,CPH,EngSoc
+Student Societies,,Drinks,Arizona Tea,$1.99,,PSE,EngSoc CnD
+Student Societies,,Snacks,Chip Bag,$2.00,,MC,Mathsoc
+Student Societies,,Snacks,jamaican Patty,$2.00,,MC,Mathsoc
+Student Societies,,Snacks,Garlic Bread,$0.81,,MC,Mathsoc
+Student Societies,,Snacks,Samosa,$1.81,,MC,Mathsoc
+Student Societies,,Snacks,Pringle Can,$1.75,,MC,Mathsoc
+Student Societies,,Snacks,Banana,$0.50,,MC,Mathsoc
+Student Societies,,Snacks,Donut,$1.50,,MC,Mathsoc
+Student Societies,,Snacks,Muffin,$1.50,,MC,Mathsoc
+Student Societies,,Snacks,Bagel,$1.50,,MC,Mathsoc
+Student Societies,,Snacks,Croissant,$2.00,,MC,Mathsoc
+Student Societies,,Snacks,Cookie,$2.25,,MC,Mathsoc
+Student Societies,,Snacks,Apple,$1.10,,MC,Mathsoc
+Student Societies,,Snacks,Pear,$1.10,,MC,Mathsoc
+Student Societies,,Snacks,oranges,$0.95,,MC,Mathsoc
+Student Societies,,Snacks,Ramen Bowl,$2.40,,MC,Mathsoc
+Student Societies,,Snacks,Kraft Mac & Cheese Cup,$2.50,,MC,Mathsoc
+Student Societies,,Drinks,Juice 500ml,$2.40,,MC,Mathsoc
+Student Societies,,Drinks,Monster 473ml,$4.40,,MC,Mathsoc
+Student Societies,,Drinks,Pop Bottle,$2.25,,MC,Mathsoc
+Student Societies,,Drinks,Pop Can,$1.25,,MC,Mathsoc
+Student Societies,,Drinks,Red Bull Small,$3.50,,MC,Mathsoc
+Student Societies,,Drinks,Juice Small,$1.75,,MC,Mathsoc
+Student Societies,,Drinks,Arizona Tea,$2.15,,MC,Mathsoc
+Student Societies,,Drinks,Water,$0.99,,MC,Mathsoc
+Student Societies,,Drinks,Milk 237ml,$1.50,,MC,Mathsoc
+Student Societies,,Drinks,Milk 473ml,$2.50,,MC,Mathsoc
+Student Societies,,Drinks,Tropicana,$3.15,,MC,Mathsoc
+Student Societies,,Drinks,Starbucks,$5.95,,MC,Mathsoc
