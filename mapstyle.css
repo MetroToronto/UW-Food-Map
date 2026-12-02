@@ -25,58 +25,42 @@ body {
     height: 100%;
 }
 
-/* Floating logo and title panels in the upper-left */
+/* Single floating panel with the WUSA logo, title and description */
 .map-branding {
     position: absolute;
     z-index: 1000;
     top: 18px;
     left: 18px;
-    width: 285px;
+    width: 365px;
     max-width: calc(100vw - 90px);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+    padding: 20px 22px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
     pointer-events: none;
 }
 
-.map-logo-box,
-.map-title-box {
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
-}
-
-/* Logo is loaded from your icons folder */
-.map-logo-box {
-    padding: 12px 15px;
-    max-width: 100%;
-}
-
+/* Large WUSA logo at the top of the same box */
 .wusa-logo {
     display: block;
-    width: 175px;
+    width: 225px;
     max-width: 100%;
     height: auto;
-    max-height: 65px;
+    max-height: 90px;
     object-fit: contain;
+    object-position: left center;
+    margin-bottom: 15px;
 }
 
-/* Title and subtitle underneath the logo */
-.map-title-box {
-    width: 100%;
-    padding: 16px 18px;
-}
-
-.map-title-box h1 {
+.map-branding h1 {
     margin: 0;
     color: #171717;
     font-size: 23px;
     line-height: 1.2;
 }
 
-.map-title-box p {
-    margin: 6px 0 0;
+.map-branding p {
+    margin: 8px 0 0;
     color: #555;
     font-size: 13px;
     line-height: 1.45;
@@ -144,34 +128,27 @@ body {
     text-align: center;
 }
 
-/* Smaller boxes on phones */
+/* Keep the combined panel compact on phones */
 @media (max-width: 480px) {
     .map-branding {
         top: 12px;
         left: 12px;
-        width: 245px;
+        width: 285px;
         max-width: calc(100vw - 85px);
-        gap: 8px;
-    }
-
-    .map-logo-box {
-        padding: 9px 12px;
+        padding: 14px 16px;
     }
 
     .wusa-logo {
-        width: 145px;
-        max-height: 55px;
+        width: 190px;
+        max-height: 70px;
+        margin-bottom: 12px;
     }
 
-    .map-title-box {
-        padding: 13px 14px;
-    }
-
-    .map-title-box h1 {
+    .map-branding h1 {
         font-size: 20px;
     }
 
-    .map-title-box p {
+    .map-branding p {
         font-size: 12px;
     }
 }
