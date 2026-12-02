@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>UW Food Map</title>
+    <title>University of Waterloo Food Map</title>
 
     <!-- Leaflet CSS -->
     <link rel="stylesheet"
           href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
     <!-- Website and popup styling -->
-    <link rel="stylesheet" href="mapstyle.css?v=20261201">
+    <link rel="stylesheet" href="mapstyle.css?v=20261202">
     <link rel="stylesheet" href="popupstyle.css?v=20261201">
 </head>
 <body>
@@ -19,20 +19,16 @@
         <!-- Full-screen map -->
         <div id="map" aria-label="University of Waterloo food locations map"></div>
 
-        <!-- Branding overlay in the top-left of the map -->
+        <!-- One floating branding box: WUSA logo, title, description -->
         <div class="map-branding">
-            <div class="map-logo-box">
-                <img
-                    src="icons/WUSA_Primary_Logo.png"
-                    alt="WUSA logo"
-                    class="wusa-logo"
-                >
-            </div>
+            <img
+                src="icons/WUSA_Primary_Logo.png"
+                alt="WUSA logo"
+                class="wusa-logo"
+            >
 
-            <div class="map-title-box">
-                <h1>UW Food Map</h1>
-                <p>Explore food options at the University of Waterloo</p>
-            </div>
+            <h1>University of Waterloo Food Map</h1>
+            <p>Explore campus food locations, menus, and prices—all in one place.</p>
         </div>
     </main>
 
