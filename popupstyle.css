@@ -1,15 +1,15 @@
-/* Shared popup design for UW Food Services and Student Society locations. */
+/* UW FOOD MAP — complete popup styling for Master Food List prices */
+
 .food-location-popup .leaflet-popup-content-wrapper {
     border-radius: 18px;
     box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
 }
-
 .food-location-popup .leaflet-popup-content {
     margin: 0;
     width: auto !important;
 }
 
-/* High-visibility red close button in the popup top-right. */
+/* Red Leaflet close button */
 .food-location-popup a.leaflet-popup-close-button {
     top: 10px;
     right: 10px;
@@ -21,61 +21,40 @@
     justify-content: center;
     border-radius: 50%;
     background: #c62828;
-    color: #fff !important;
+    color: white !important;
     font-family: Arial, sans-serif;
     font-size: 24px;
     font-weight: 700;
     line-height: 1;
     text-align: center;
     text-decoration: none;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 2px 5px rgba(0,0,0,.22);
 }
-
 .food-location-popup a.leaflet-popup-close-button:hover {
     background: #9f1d1d;
-    color: #fff !important;
+    color: white !important;
 }
-
 .food-location-popup a.leaflet-popup-close-button:focus-visible {
     outline: 3px solid #222;
     outline-offset: 2px;
 }
 
 .food-popup {
-    box-sizing: border-box;
-    width: 340px;
+    width: 350px;
     max-width: calc(100vw - 90px);
+    box-sizing: border-box;
     padding: 18px 16px 16px;
     color: #242424;
-    background: white;
+    background: #fff;
+    border-radius: 18px;
     font-family: Arial, sans-serif;
     font-size: 14px;
     line-height: 1.4;
-    border-radius: 18px;
 }
-
-.food-popup * {
-    box-sizing: border-box;
-}
-
-.food-popup-header {
-    padding-right: 43px; /* Leave room for the larger red close button */
-    padding-bottom: 15px;
-}
-
-.food-popup-title {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.25;
-}
-
-.food-popup-subtitle {
-    margin: 5px 0 0;
-    color: #666;
-    font-size: 12px;
-    line-height: 1.5;
-}
+.food-popup *, .food-popup *::before, .food-popup *::after { box-sizing: border-box; }
+.food-popup-header { padding-right: 43px; padding-bottom: 15px; }
+.food-popup-title { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 700; }
+.food-popup-subtitle { margin: 5px 0 0; color: #666; font-size: 12px; line-height: 1.5; }
 
 .food-popup-tabs {
     display: flex;
@@ -84,7 +63,6 @@
     border-top: 1px solid #e8e8e8;
     border-bottom: 1px solid #e8e8e8;
 }
-
 .food-popup-tab {
     appearance: none;
     padding: 12px 2px 10px;
@@ -98,120 +76,79 @@
     white-space: nowrap;
     cursor: pointer;
 }
+.food-popup-tab-hours { margin-left: auto; }
+.food-popup-tab:hover, .food-popup-tab.is-active { color: #202020; }
+.food-popup-tab.is-active { border-bottom-color: #f5c518; }
+.food-popup-tab:focus-visible { outline: 2px solid #9b7800; outline-offset: 2px; }
+.food-popup-panel { padding-top: 12px; }
+.food-popup-panel[hidden] { display: none; }
+.food-popup-sections { max-height: min(53vh, 440px); overflow-y: auto; scrollbar-width: thin; }
+.food-popup-empty { min-height: 170px; }
+.food-popup-message { padding: 8px 0 16px; margin: 0; color: #666; font-size: 13px; }
+.food-popup-message--error { color: #9c3a3a; }
+.food-popup-note { margin: 13px 0 3px; color: #777; font-size: 11px; }
 
-.food-popup-tab-hours {
-    margin-left: auto; /* Right-aligned third tab */
+/* Individual store food lists */
+.food-popup-store-section + .food-popup-store-section {
+    margin-top: 17px;
+    border-top: 1px solid #ddd;
+    padding-top: 14px;
 }
-
-.food-popup-tab:hover,
-.food-popup-tab.is-active {
-    color: #202020;
+.food-popup-store { margin: 0 0 10px; font-size: 16px; font-weight: 700; }
+.food-popup-group {
+    margin: 0 0 12px;
+    border: 1px solid #ebebeb;
+    border-radius: 8px;
+    overflow: hidden;
 }
-
-.food-popup-tab.is-active {
-    border-bottom-color: #f5c518;
-}
-
-.food-popup-tab:focus-visible {
-    outline: 2px solid #9b7800;
-    outline-offset: 2px;
-}
-
-.food-popup-panel {
-    padding-top: 16px;
-}
-
-.food-popup-panel[hidden] {
-    display: none;
-}
-
-.food-popup-empty {
-    min-height: 170px;
-}
-
-.food-popup-store {
-    margin: 0 0 14px;
-    font-size: 17px;
+/* A simple section header, not an accordion or dropdown. */
+.food-popup-group-label {
+    margin: 0;
+    padding: 9px 10px;
+    border-bottom: 1px solid #e9e9e9;
+    background: #f5f5f5;
+    color: #333;
+    font-size: 12px;
     font-weight: 700;
 }
-
-.food-popup-section-title {
-    margin: 0 0 6px;
-    font-size: 14px;
-    font-weight: 700;
-}
-
+.food-popup-group-rows { padding: 0 10px; }
 .food-popup-price-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: 11px 0;
-    border-bottom: 1px solid #ededed;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #eee;
 }
+.food-popup-price-row:last-child { border-bottom: 0; }
+.food-popup-price-name { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.food-popup-item { overflow-wrap: anywhere; font-size: 13px; }
+.food-popup-listing-type { color: #777; font-size: 10px; }
+.food-popup-price { white-space: nowrap; flex-shrink: 0; font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; }
 
-.food-popup-price-row:last-child {
-    border-bottom: none;
-}
+/* WUSA-vs-vendor price comparison */
+.food-compare-heading { margin: 0 0 3px; font-size: 15px; font-weight: 700; }
+.food-compare-intro { margin: 0 0 12px; color: #777; font-size: 11px; }
+.food-compare-row { padding: 11px 0 12px; border-bottom: 1px solid #eaeaea; }
+.food-compare-row:last-child { border-bottom: 0; }
+.food-compare-item { font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.food-compare-context { margin: 2px 0 9px; color: #777; font-size: 10px; overflow-wrap: anywhere; }
+.food-compare-columns { display: grid; grid-template-columns: .8fr .8fr 1.3fr; gap: 7px; }
+.food-compare-column { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.food-compare-column--difference { text-align: right; align-items: flex-end; }
+.food-compare-label { font-size: 10px; color: #777; }
+.food-compare-value { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.food-compare-percent { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.food-compare-status { font-size: 10px; font-weight: 700; line-height: 1.2; }
+.food-compare-cheaper { color: #167446; }
+.food-compare-expensive { color: #ae3030; }
+.food-compare-neutral { color: #666; }
 
-.food-popup-item {
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-
-.food-popup-price {
-    flex-shrink: 0;
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-}
-
-.food-popup-note {
-    margin: 13px 0 0;
-    color: #777;
-    font-size: 12px;
-}
-
-@media (max-width: 375px) {
-    .food-popup {
-        padding: 16px 12px 13px;
-    }
-    .food-popup-tabs {
-        gap: 5px;
-    }
-    .food-popup-tab {
-        font-size: 11px;
-    }
-}
-
-
-/* ============================================================
-   WUSA popup — store logo selection and store detail view
-   ============================================================ */
-
-/* Keep the WUSA menu separate from regular food location pricing. */
-.food-popup--wusa .food-popup-panel {
-    padding-top: 12px;
-}
-
-.food-popup--wusa .food-popup-tabs {
-    gap: 14px;
-}
-
-/* Four smaller store logos fit in one menu without an internal scrollbar. */
-.wusa-store-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    max-height: none;
-    overflow: visible;
-    padding: 2px 3px 4px;
-}
-
-.wusa-store-menu[hidden],
-.wusa-store-detail[hidden] {
-    display: none;
-}
-
+/* WUSA store-logo menu and store-specific price pages */
+.food-popup--wusa .food-popup-sections { max-height: none; overflow: visible; }
+.food-popup--wusa .food-popup-tabs { gap: 14px; }
+.wusa-store-menu { display: flex; flex-direction: column; gap: 7px; padding: 2px 3px 4px; }
+.wusa-store-menu[hidden], .wusa-store-detail[hidden] { display: none; }
 .wusa-store-button {
     display: flex;
     align-items: center;
@@ -224,74 +161,36 @@
     border-radius: 10px;
     background: #fff;
     cursor: pointer;
-    transition: border-color 0.15s, background-color 0.15s;
 }
-
-.wusa-store-button:hover {
-    border-color: #aaaaaa;
-    background: #f9f9f9;
-}
-
-.wusa-store-button:focus-visible,
-.wusa-back-button:focus-visible {
-    outline: 2px solid #252525;
-    outline-offset: 2px;
-}
-
-.wusa-store-logo {
-    display: block;
-    width: 88%;
-    height: clamp(40px, 7vh, 51px);
-    max-width: 100%;
-    object-fit: contain; /* Show each complete logo without cropping. */
-}
-
-.wusa-store-logo[hidden],
-.wusa-store-fallback[hidden] {
-    display: none;
-}
-
-.wusa-store-fallback {
-    color: #242424;
-    font-size: 16px;
-    font-weight: 700;
-}
-
-.wusa-store-detail {
-    min-height: 165px;
-}
-
-.wusa-store-detail-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.wusa-store-detail-title {
-    margin: 2px 0;
-    font-size: 18px;
-    font-weight: 700;
-}
-
-/* Light-coloured back arrow, on the top-right opposite store title. */
+.wusa-store-button:hover { border-color: #aaa; background: #f9f9f9; }
+.wusa-store-button:focus-visible, .wusa-back-button:focus-visible { outline: 2px solid #252525; outline-offset: 2px; }
+.wusa-store-logo { display: block; width: 88%; max-width: 100%; height: clamp(40px,7vh,51px); object-fit: contain; }
+.wusa-store-logo[hidden], .wusa-store-fallback[hidden] { display: none; }
+.wusa-store-fallback { color: #242424; font-weight: 700; font-size: 16px; }
+.wusa-store-detail { min-height: 165px; }
+.wusa-store-detail-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.wusa-store-detail-title { margin: 2px 0; font-size: 18px; font-weight: 700; }
 .wusa-back-button {
-    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     width: 32px;
     height: 32px;
-    border: 1px solid #dddddd;
+    border: 1px solid #ddd;
     border-radius: 50%;
     background: #f5f5f5;
-    color: #333333;
+    color: #333;
     font-family: Arial, sans-serif;
     font-size: 21px;
-    line-height: 1;
     cursor: pointer;
 }
+.wusa-back-button:hover { background: #e8e8e8; }
+.wusa-store-food-prices { max-height: min(42vh, 370px); overflow-y: auto; scrollbar-width: thin; }
 
-.wusa-back-button:hover {
-    background: #e8e8e8;
+@media (max-width: 375px) {
+    .food-popup { padding: 16px 12px 13px; }
+    .food-popup-tabs { gap: 4px; }
+    .food-popup-tab { font-size: 11px; }
+    .food-compare-label, .food-compare-status { font-size: 9px; }
 }
