@@ -61,7 +61,27 @@ const MARKER_GAP_PX = 8;
 // Keep original GeoJSON positions unchanged.
 const foodMapMarkers = [];
 
-function registerFoodMapMarker(marker, iconSize = STANDARD_ICON_SIZE) {
+// Simulation badges are attached to marker DOM, not separate geographic points.
+var simulationHoursData;
+var simulationBadgePaths={open:'<circle cx="8" cy="8" r="5" fill="none" stroke="white" stroke-width="1.4"/><path d="M8 4.5V8l3 2" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round"/>',closing:'<path d="M8 3.5v6" stroke="#222" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="12" r="1" fill="#222"/>',closed:'<path d="m4.5 4.5 7 7m0-7-7 7" stroke="white" stroke-width="2" stroke-linecap="round"/>'};
+function refreshSimulationMarkers(){
+ const active=window.FoodSimulation.isActive(),t=window.FoodSimulation.getTime();
+ for(const entry of foodMapMarkers){const el=entry.marker.getElement();if(!el)continue;
+  const state=active&&entry.locationType==='foodServices'?window.FoodHours.buildingStatus(simulationHoursData,entry.properties.BuildingCode,t.date,t.minute):'unknown';
+  el.classList.toggle('simulation-closed',state==='closed');
+  let badge=el.querySelector('.simulation-marker-badge');
+  if(state==='unknown'){badge?.remove();continue;}
+  if(!badge){badge=document.createElement('span');el.append(badge);}
+  badge.className='simulation-marker-badge simulation-'+state;
+  badge.setAttribute('role','img');badge.setAttribute('aria-label',state==='closing'?'Closing within one hour':state==='open'?'Scheduled open':'Scheduled closed');
+  badge.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true">'+simulationBadgePaths[state]+'</svg>';
+ }
+}
+window.FoodHours.ready.then(data=>{simulationHoursData=data;refreshSimulationMarkers();});
+window.addEventListener('food-simulation-change',()=>{refreshSimulationMarkers();if(activeFoodPopup)requestFoodPopupReposition(activeFoodPopup.popup);});
+map.on('zoomend moveend',refreshSimulationMarkers);
+
+function registerFoodMapMarker(marker, iconSize = STANDARD_ICON_SIZE, properties = {}, locationType = "") {
     const originalLatLng = marker.getLatLng();
 
     const leaderLine = L.polyline([], {
@@ -86,8 +106,9 @@ function registerFoodMapMarker(marker, iconSize = STANDARD_ICON_SIZE) {
         iconSize,
         originalLatLng,
         leaderLine,
-        originalDot
+        originalDot, properties, locationType
     });
+    refreshSimulationMarkers();
 }
 
 // Compare the sizes of both markers to preserve the same pixel gap.
@@ -414,7 +435,7 @@ function attachFoodPopup(feature, layer, locationType, iconSize = STANDARD_ICON_
         // Custom auto-pan below saves/restores the original map centre.
         autoPan: false
     });
-    registerFoodMapMarker(layer, iconSize);
+    registerFoodMapMarker(layer, iconSize, feature.properties || {}, locationType);
 }
 
 // ------------------------------------------------------------
@@ -535,3 +556,4 @@ loadFoodServiceLocations();
 loadStudentSocietyLocations();
 loadCollegeLocations();
 loadWusaLocation();
+
