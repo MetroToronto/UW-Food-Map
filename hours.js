@@ -72,5 +72,12 @@
   draw();panel.foodHoursRefresh=draw;
  }
  window.addEventListener('food-simulation-change',()=>document.querySelectorAll('.food-popup-panel').forEach(p=>p.foodHoursRefresh?.()));
- window.FoodHours={ready,render,parse,status,intervals,findStore:(stores,building,name)=>stores.find(s=>key(s.buildingCode)===key(building)&&key(s.name)===key(name))};
+ function buildingStatus(data,building,date,minute){
+  if(!data||data.error)return 'unknown';
+  const stores=data.stores.filter(s=>key(s.buildingCode)===key(building));if(!stores.length)return 'unknown';
+  function at(offset){const total=minute+offset;const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+Math.floor(total/1440));const states=stores.map(s=>status(s,d.toISOString().slice(0,10),total%1440,data.reference));return states.includes('Scheduled open')?'open':states.every(x=>x==='Scheduled closed')?'closed':'unknown';}
+  const current=at(0);if(current!=='open')return current;
+  for(let i=1;i<=60;i++){const next=at(i);if(next==='closed')return 'closing';if(next==='unknown')return 'open';}return 'open';
+ }
+ window.FoodHours={ready,render,parse,status,intervals,buildingStatus,findStore:(stores,building,name)=>stores.find(s=>key(s.buildingCode)===key(building)&&key(s.name)===key(name))};
 })();
