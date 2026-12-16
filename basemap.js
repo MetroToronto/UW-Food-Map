@@ -61,25 +61,59 @@ const MARKER_GAP_PX = 8;
 // Keep original GeoJSON positions unchanged.
 const foodMapMarkers = [];
 
-// Simulation badges are attached to marker DOM, not separate geographic points.
-var simulationHoursData;
-var simulationBadgePaths={open:'<circle cx="8" cy="8" r="5" fill="none" stroke="white" stroke-width="1.4"/><path d="M8 4.5V8l3 2" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round"/>',closing:'<path d="M8 3.5v6" stroke="#222" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="12" r="1" fill="#222"/>',closed:'<path d="m4.5 4.5 7 7m0-7-7 7" stroke="white" stroke-width="2" stroke-linecap="round"/>'};
-function refreshSimulationMarkers(){
- const active=window.FoodSimulation.isActive(),t=window.FoodSimulation.getTime();
- for(const entry of foodMapMarkers){const el=entry.marker.getElement();if(!el)continue;
-  const state=active&&entry.locationType==='foodServices'?window.FoodHours.buildingStatus(simulationHoursData,entry.properties.BuildingCode,t.date,t.minute):'unknown';
-  el.classList.toggle('simulation-closed',state==='closed');
-  let badge=el.querySelector('.simulation-marker-badge');
-  if(state==='unknown'){badge?.remove();continue;}
-  if(!badge){badge=document.createElement('span');el.append(badge);}
-  badge.className='simulation-marker-badge simulation-'+state;
-  badge.setAttribute('role','img');badge.setAttribute('aria-label',state==='closing'?'Closing within one hour':state==='open'?'Scheduled open':'Scheduled closed');
-  badge.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true">'+simulationBadgePaths[state]+'</svg>';
- }
+// Each small status badge follows its building marker when Leaflet moves it.
+let simulationHoursData = null;
+const simulationBadgePaths = {
+    open: '<circle cx="8" cy="8" r="5" fill="none" stroke="white" stroke-width="1.4"/><path d="M8 4.5V8l3 2" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round"/>',
+    closing: '<path d="M8 3.5v6" stroke="#222" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="12" r="1" fill="#222"/>',
+    closed: '<path d="m4.5 4.5 7 7m0-7-7 7" stroke="white" stroke-width="2" stroke-linecap="round"/>'
+};
+
+function refreshSimulationMarkers() {
+    const active = window.FoodSimulation.isActive();
+    const time = window.FoodSimulation.getTime();
+    for (const entry of foodMapMarkers) {
+        const element = entry.marker.getElement();
+        if (!element) continue;
+        const state = active && entry.locationType === "foodServices"
+            ? window.FoodHours.buildingStatus(
+                simulationHoursData, entry.properties.BuildingCode, time.date, time.minute
+              )
+            : "unknown";
+        element.classList.toggle("simulation-closed", state === "closed");
+        let badge = element.querySelector(".simulation-marker-badge");
+        if (state === "unknown") {
+            badge?.remove();
+            continue;
+        }
+        if (!badge) {
+            badge = document.createElement("span");
+            element.appendChild(badge);
+        }
+        badge.className = "simulation-marker-badge simulation-" + state;
+        badge.setAttribute("role", "img");
+        badge.setAttribute("aria-label", state === "closing"
+            ? "Closing within one hour"
+            : state === "open" ? "Scheduled open" : "Scheduled closed");
+        badge.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true">'
+            + simulationBadgePaths[state] + '</svg>';
+    }
 }
-window.FoodHours.ready.then(data=>{simulationHoursData=data;refreshSimulationMarkers();});
-window.addEventListener('food-simulation-change',()=>{refreshSimulationMarkers();if(activeFoodPopup)requestFoodPopupReposition(activeFoodPopup.popup);});
-map.on('zoomend moveend',refreshSimulationMarkers);
+
+// The first request may finish before or after Leaflet creates the markers.
+function updateSimulationHours() {
+    window.FoodHours.ready.then(data => {
+        simulationHoursData = data;
+        refreshSimulationMarkers();
+    }).catch(error => console.warn("Unable to update marker hours:", error));
+}
+updateSimulationHours();
+window.addEventListener("food-hours-update", updateSimulationHours);
+window.addEventListener("food-simulation-change", () => {
+    refreshSimulationMarkers();
+    if (activeFoodPopup) requestFoodPopupReposition(activeFoodPopup.popup);
+});
+map.on("zoomend moveend", refreshSimulationMarkers);
 
 function registerFoodMapMarker(marker, iconSize = STANDARD_ICON_SIZE, properties = {}, locationType = "") {
     const originalLatLng = marker.getLatLng();
@@ -106,8 +140,13 @@ function registerFoodMapMarker(marker, iconSize = STANDARD_ICON_SIZE, properties
         iconSize,
         originalLatLng,
         leaderLine,
-        originalDot, properties, locationType
+        originalDot,
+        properties,
+        locationType
     });
+    // Marker is not attached to the map yet when it is registered.
+    // Leaflet fires 'add' after its icon DOM exists, so draw the badge then.
+    marker.on("add", refreshSimulationMarkers);
     refreshSimulationMarkers();
 }
 
@@ -556,4 +595,3 @@ loadFoodServiceLocations();
 loadStudentSocietyLocations();
 loadCollegeLocations();
 loadWusaLocation();
-
