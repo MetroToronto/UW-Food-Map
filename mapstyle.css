@@ -31,38 +31,38 @@ body {
     z-index: 1000;
     top: 18px;
     left: 18px;
-    width: 350px;
-    max-width: calc(100vw - 90px);
-    padding: 20px 22px;
+    width: 282px;
+    max-width: calc(100vw - 82px);
+    padding: 14px 16px;
     background: #fff;
     border-radius: 14px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
     pointer-events: none;
 }
 
-/* Compact WUSA logo at the top of the same box */
+/* WUSA logo spans almost the full width inside the branding box */
 .wusa-logo {
     display: block;
-    width: 165px;
+    width: 100%;
     max-width: 100%;
     height: auto;
-    max-height: 60px;
+    max-height: none;
     object-fit: contain;
     object-position: left center;
-    margin-bottom: 12px;
+    margin-bottom: 9px;
 }
 
 .map-branding h1 {
     margin: 0;
     color: #171717;
-    font-size: 23px;
+    font-size: 20px;
     line-height: 1.2;
 }
 
 .map-branding p {
-    margin: 8px 0 0;
+    margin: 6px 0 0;
     color: #555;
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1.45;
 }
 
@@ -133,22 +133,28 @@ body {
     .map-branding {
         top: 12px;
         left: 12px;
-        width: 285px;
-        max-width: calc(100vw - 85px);
-        padding: 14px 16px;
+        width: 245px;
+        max-width: calc(100vw - 74px);
+        padding: 12px 14px;
     }
 
     .wusa-logo {
-        width: 135px;
-        max-height: 50px;
+        width: 100%;
+        max-height: none;
         margin-bottom: 10px;
     }
 
     .map-branding h1 {
-        font-size: 20px;
+        font-size: 18px;
     }
 
     .map-branding p {
         font-size: 12px;
     }
+}
+
+/* Narrow viewport fallback: no screen layout can fit both panels at once.
+   The map temporarily shows the whole popup instead of covering it. */
+.map-layout.branding-temporarily-hidden .map-branding {
+    visibility: hidden;
 }
