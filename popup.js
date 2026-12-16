@@ -505,7 +505,7 @@ function createFoodPopup(properties, locationType) {
     ], "food-popup");
     displayFoodMessage(tabs.panels.prices, "Loading food prices…");
     displayFoodMessage(tabs.panels.comparison, "Loading comparisons…");
-    tabs.panels.hours.classList.add("food-popup-empty"); // Hours remain blank.
+    window.FoodHours.render(tabs.panels.hours, properties, locationType);
 
     function update() {
         const rows = foodDataState.status === "ready"
@@ -535,7 +535,7 @@ function createWusaPopup(properties) {
         { key: "prices", label: "Price List" },
         { key: "hours", label: "Hours" }
     ], "wusa-popup");
-    tabs.panels.hours.classList.add("food-popup-empty");
+    window.FoodHours.render(tabs.panels.hours, properties, "wusa");
 
     const menu = foodElement("div", "wusa-store-menu");
     const detail = foodElement("div", "wusa-store-detail");
