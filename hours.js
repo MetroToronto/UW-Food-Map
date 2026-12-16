@@ -76,7 +76,7 @@
   const day=new Date(date+'T00:00:00Z').getUTCDay();
   const regular=store.regular.map(r=>[r,dayMatch(r.label,day)]);
   if(!special.length&&regular.some(x=>x[1]===null))return null;
-  const rows=special.length?special:regular.filter(x=>x[1]).map(x=>x[0]);if(!rows.length)return null;
+  const rows=special.length?special:regular.filter(x=>x[1]).map(x=>x[0]);if(!rows.length)return store.regular.length?[]:null;
   const parsed=rows.map(r=>intervals(r.text));return parsed.some(x=>x===null)?null:parsed.flat();
  }
  function status(store,date,minute,reference){
@@ -209,5 +209,25 @@
  // Refresh while the page is visible; failed requests are eligible for another try.
  setInterval(()=>{if(!document.hidden)load();},60*1000);
  window.FoodHours={get ready(){return load();},render,parse,status,intervals,schedule,refresh:()=>load(true),findStore:(stores,building,name)=>stores.find(s=>key(s.buildingCode)===key(building)&&key(s.name)===key(name))};
+ window.FoodHours.buildingStatus = function(data, buildingCode, date, minute) {
+  if (!data?.stores?.length) return 'unknown';
+  const normalize = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const stores = data.stores.filter(s => normalize(s.buildingCode) === normalize(buildingCode));
+  if (!stores.length) return 'unknown';
+
+  const now = stores.map(s => status(s, date, minute, data.reference));
+  if (now.includes('Scheduled open')) {
+   let nextDate = date, nextMinute = minute + 60;
+   if (nextMinute >= 1440) {
+    const d = new Date(date + 'T12:00:00Z');
+    d.setUTCDate(d.getUTCDate() + 1);
+    nextDate = d.toISOString().slice(0, 10);
+    nextMinute -= 1440;
+   }
+   const later = stores.map(s => status(s, nextDate, nextMinute, data.reference));
+   return later.every(v => v === 'Scheduled closed') ? 'closing' : 'open';
+  }
+  return now.includes('Hours uncertain') ? 'unknown' : 'closed';
+ };
  load();
 })();
