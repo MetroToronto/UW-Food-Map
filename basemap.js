@@ -264,7 +264,7 @@ function keepFoodPopupVisible(popup) {
     if (!element) return;
 
     const layout = document.querySelector('.map-layout');
-    const branding = document.querySelector('.map-branding');
+    const branding = document.querySelector('.map-sidebar');
     const mapRect = map.getContainer().getBoundingClientRect();
     const popupRect = element.getBoundingClientRect();
 
