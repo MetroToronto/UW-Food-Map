@@ -236,40 +236,111 @@ function createLogoMarker(filename, latlng, iconSize, fallbackText) {
 let activeFoodPopup = null;
 let pendingPopupRestore = null;
 
+// The floating WUSA branding panel occupies part of the screen. Its actual
+// rectangle is treated as an obstruction, just like the map viewport edges.
+// Prefer the smallest possible screen movement that fits the whole popup.
+const FOOD_POPUP_PADDING = 14;
+const FOOD_BRANDING_GAP = 14;
+let popupSizeObserver = null;
+let popupRepositionFrame = null;
+
+function requestFoodPopupReposition(popup) {
+    if (popupRepositionFrame !== null) {
+        cancelAnimationFrame(popupRepositionFrame);
+    }
+    popupRepositionFrame = requestAnimationFrame(() => {
+        popupRepositionFrame = null;
+        if (activeFoodPopup?.popup === popup) keepFoodPopupVisible(popup);
+    });
+}
+
+function rectanglesOverlap(a, b) {
+    return a.left < b.right && a.right > b.left &&
+        a.top < b.bottom && a.bottom > b.top;
+}
+
 function keepFoodPopupVisible(popup) {
     const element = popup.getElement();
     if (!element) return;
 
+    const layout = document.querySelector('.map-layout');
+    const branding = document.querySelector('.map-branding');
     const mapRect = map.getContainer().getBoundingClientRect();
     const popupRect = element.getBoundingClientRect();
-    const padding = 16;
 
-    // A positive panBy x/y moves the popup left/up respectively.
-    let shiftX = 0;
-    let shiftY = 0;
+    // Always start by showing the branding. If no placement can fit it and
+    // the popup, temporarily hide it until the popup closes (small screens).
+    layout?.classList.remove('branding-temporarily-hidden');
+    const brandRect = branding ? branding.getBoundingClientRect() : null;
 
-    const leftLimit = mapRect.left + padding;
-    const rightLimit = mapRect.right - padding;
-    const topLimit = mapRect.top + padding;
-    const bottomLimit = mapRect.bottom - padding;
+    const limits = {
+        left: mapRect.left + FOOD_POPUP_PADDING,
+        top: mapRect.top + FOOD_POPUP_PADDING,
+        right: mapRect.right - FOOD_POPUP_PADDING,
+        bottom: mapRect.bottom - FOOD_POPUP_PADDING
+    };
+    const popupWidth = popupRect.width;
+    const popupHeight = popupRect.height;
+    const clamp = (value, minimum, maximum) =>
+        Math.max(minimum, Math.min(maximum, value));
 
-    if (popupRect.right > rightLimit) {
-        shiftX = popupRect.right - rightLimit;
-    } else if (popupRect.left < leftLimit) {
-        shiftX = popupRect.left - leftLimit;
+    // Candidate positions are top-left coordinates in screen pixels.
+    const preferredX = popupRect.left;
+    const preferredY = popupRect.top;
+    const maxX = limits.right - popupWidth;
+    const maxY = limits.bottom - popupHeight;
+    const clampedX = clamp(preferredX, limits.left, maxX);
+    const clampedY = clamp(preferredY, limits.top, maxY);
+
+    function isValid(x, y, avoidBranding) {
+        const epsilon = 1;
+        if (x < limits.left - epsilon || y < limits.top - epsilon ||
+            x + popupWidth > limits.right + epsilon ||
+            y + popupHeight > limits.bottom + epsilon) return false;
+        if (!avoidBranding || !brandRect) return true;
+        const protectedBrand = {
+            left: brandRect.left - FOOD_BRANDING_GAP,
+            right: brandRect.right + FOOD_BRANDING_GAP,
+            top: brandRect.top - FOOD_BRANDING_GAP,
+            bottom: brandRect.bottom + FOOD_BRANDING_GAP
+        };
+        return !rectanglesOverlap(
+            {left:x, right:x+popupWidth, top:y, bottom:y+popupHeight},
+            protectedBrand
+        );
     }
 
-    if (popupRect.top < topLimit) {
-        shiftY = popupRect.top - topLimit;
-    } else if (popupRect.bottom > bottomLimit) {
-        shiftY = popupRect.bottom - bottomLimit;
+    const candidates = [[clampedX, clampedY]];
+    if (brandRect) {
+        // Place popup to the right, left, below, or above the title box.
+        candidates.push(
+            [brandRect.right + FOOD_BRANDING_GAP, clampedY],
+            [brandRect.left - FOOD_BRANDING_GAP - popupWidth, clampedY],
+            [clampedX, brandRect.bottom + FOOD_BRANDING_GAP],
+            [clampedX, brandRect.top - FOOD_BRANDING_GAP - popupHeight]
+        );
     }
 
-    if (shiftX !== 0 || shiftY !== 0) {
-        map.panBy([shiftX, shiftY], {
-            animate: true,
-            duration: 0.25
+    const possible = candidates.filter(([x,y]) => isValid(x,y,true));
+    let target;
+    if (possible.length) {
+        target = possible.reduce((best, current) => {
+            const score = p => (p[0]-preferredX)**2 + (p[1]-preferredY)**2;
+            return score(current) < score(best) ? current : best;
         });
+    } else {
+        // On narrow/mobile screens the branding and popup may physically
+        // be too wide to coexist. Hide only the branding while the popup is up.
+        layout?.classList.add('branding-temporarily-hidden');
+        target = [clampedX, clampedY];
+    }
+
+    // Leaflet panBy moves map features in the opposite direction to the pan.
+    // Save/restore centre is handled by popupopen and popupclose below.
+    const deltaX = popupRect.left - target[0];
+    const deltaY = popupRect.top - target[1];
+    if (Math.abs(deltaX) > 1 || Math.abs(deltaY) > 1) {
+        map.panBy([deltaX, deltaY], {animate:true, duration:0.25});
     }
 }
 
@@ -284,17 +355,34 @@ map.on("popupopen", event => {
     const state = { popup: event.popup, center: originalCenter };
     activeFoodPopup = state;
 
-    requestAnimationFrame(() => {
-        // Do not pan for a popup that was already closed/replaced.
-        if (activeFoodPopup !== state) return;
-        keepFoodPopupVisible(event.popup);
-    });
+    requestFoodPopupReposition(event.popup);
+
+    // The popup height may change when the CSV finishes loading, tabs change,
+    // or a WUSA store is selected. Recheck its placement after those changes.
+    if (popupSizeObserver) popupSizeObserver.disconnect();
+    if (typeof ResizeObserver !== "undefined") {
+        popupSizeObserver = new ResizeObserver(() => {
+            if (activeFoodPopup === state) requestFoodPopupReposition(event.popup);
+        });
+        const popupElement = event.popup.getElement();
+        if (popupElement) popupSizeObserver.observe(popupElement);
+    }
 });
 
 map.on("popupclose", event => {
     if (!activeFoodPopup || activeFoodPopup.popup !== event.popup) {
         return;
     }
+
+    if (popupSizeObserver) {
+        popupSizeObserver.disconnect();
+        popupSizeObserver = null;
+    }
+    if (popupRepositionFrame !== null) {
+        cancelAnimationFrame(popupRepositionFrame);
+        popupRepositionFrame = null;
+    }
+    document.querySelector('.map-layout')?.classList.remove('branding-temporarily-hidden');
 
     const restore = { center: activeFoodPopup.center };
     activeFoodPopup = null;
