@@ -3,54 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Campus Food Map</title>
 
     <!-- Leaflet CSS -->
-    <link rel="stylesheet"
-          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
-    <!-- Website and popup styling -->
+    <!-- Keep the current simulation and popup styling -->
     <link rel="stylesheet" href="mapstyle.css?v=20261216sim2">
     <link rel="stylesheet" href="popupstyle.css?v=20261216sim2">
 </head>
 <body>
     <main class="map-layout">
-        <!-- Full-screen map -->
         <div id="map" aria-label="University of Waterloo food locations map"></div>
 
-        <!-- One floating branding box: WUSA logo, title, description -->
         <aside class="map-sidebar">
-        <div class="map-branding">
-            <img
-                src="icons/WUSA_Primary_Logo.png"
-                alt="WUSA logo"
-                class="wusa-logo"
-            >
-
-            <h1>Campus Food Map</h1>
-            <p>Explore campus food locations, menus, and prices—all in one place.</p>
-        </div>
-        <section class="simulation-box">
-          <button id="simulation-toggle" type="button" aria-expanded="false" aria-controls="simulation-controls">Start Simulation</button>
-          <div id="simulation-controls" hidden>
-          <label for="simulation-time">Time Simulation</label>
-          <output id="simulation-clock" for="simulation-time"></output>
-          <input id="simulation-time" type="range" min="0" max="1410" step="30" value="720">
-          <div class="simulation-labels"><span>12 AM</span><span>12 PM</span><span>11:30 PM</span></div>
-        <div class="simulation-legend"><span>🟢 Open</span><span>🟡 Closing within 1 hour</span><span>🔴 Closed</span></div>
-          </div>
-        </section>
+            <div class="map-branding">
+                <img src="icons/WUSA_Primary_Logo.png" alt="WUSA logo" class="wusa-logo">
+                <h1>Campus Food Map</h1>
+                <p>Explore campus food locations, menus, and prices—all in one place.</p>
+            </div>
+            <section class="simulation-box">
+                <button id="simulation-toggle" type="button" aria-expanded="false" aria-controls="simulation-controls">Start Simulation</button>
+                <div id="simulation-controls" hidden>
+                    <label for="simulation-time">Time Simulation</label>
+                    <output id="simulation-clock" for="simulation-time"></output>
+                    <input id="simulation-time" type="range" min="0" max="1410" step="30" value="720">
+                    <div class="simulation-labels"><span>12 AM</span><span>12 PM</span><span>11:30 PM</span></div>
+                    <div class="simulation-legend"><span>🟢 Open</span><span>🟡 Closing within 1 hour</span><span>🔴 Closed</span></div>
+                </div>
+            </section>
         </aside>
     </main>
 
-    <!-- Leaflet JavaScript -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-    <!-- Popup functions must load before basemap.js -->
+    <!-- Dependency order matters: simulation, hours and popups before basemap -->
     <script src="simulation.js?v=2"></script>
-    <script src="hours.js?v=2"></script>
+    <script src="hours.js?v=20261216badges3"></script>
     <script src="popup.js?v=20261216sim2"></script>
-    <script src="basemap.js?v=20261216sim2"></script>
+    <script src="basemap.js?v=20261216badges3"></script>
 </body>
 </html>
