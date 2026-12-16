@@ -1,13 +1,14 @@
-// Public UW schedules via AllOrigins. Never insert remote HTML into the map.
+// UW Food Services hours: shared requests, fallback sources and retry.
+// Only public schedule data is sent through proxies; remote HTML is never inserted.
 (() => {
  const source='https://uwaterloo.ca/food-services/locations-and-hours';
  const key=s=>String(s||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
  const months=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
- const clean=s=>String(s||'').trim().replace(/:\s*$/,'');
+ const clean=s=>String(s||'').replace(/\s+/g,' ').trim().replace(/:\s*$/,'');
  function parse(html){
   const doc=new DOMParser().parseFromString(html,'text/html');
-  return [...doc.querySelectorAll('.card__food-location')].map(card=>{
+  const stores=[...doc.querySelectorAll('.card__food-location')].map(card=>{
    const title=card.querySelector('a')?.textContent.trim()||'';
    const parts=title.split(/\n+/).map(s=>s.trim()).filter(Boolean);
    const code=title.match(/\(([A-Z0-9]+)\)\s*$/)?.[1]||'';
@@ -19,7 +20,8 @@
     labels.forEach((label,i)=>{if(times[i])section.push({label:clean(label.textContent),text:clean(times[i].textContent)});});
    }
    return {name:parts[0]||title,buildingCode:code,regular,exceptions};
-  }).filter(x=>x.buildingCode&&x.name);
+  }).filter(x=>x.buildingCode&&x.name&&(x.regular.length||x.exceptions.length));
+  return applyHolidayExceptions(stores,today());
  }
  function intervals(text){
   if(/^closed$/i.test(text))return [];
@@ -43,9 +45,33 @@
   const ranges=[y-1,y,y+1].map(year=>[Date.UTC(year,m,+a[2]),Date.UTC(year+(n<m?1:0),n,+(a[4]||a[2]))]);
   const distance=([s,e])=>Math.max(s-ref,ref-e,0);ranges.sort((x,z)=>distance(x)-distance(z));return target>=ranges[0][0]&&target<=ranges[0][1];
  }
- const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ // UW's Brubakers notice gives SLC Subway shortened hours for Dec 21–22, 2026.
+ // https://uwaterloo.ca/food-services/locations-and-hours/brubakers
+ // Fill only missing dates in the Subway card; prefer its own published exceptions.
+ function applyHolidayExceptions(stores,reference){
+  if(reference<'2026-12-01'||reference>'2026-12-22')return stores;
+  for(const store of stores){
+   if(key(store.buildingCode)!=='slc'||!['subway','subwaystudentlifecentreslc','subwaystudentlifecentre'].includes(key(store.name)))continue;
+   const missing=['2026-12-21','2026-12-22'].filter(date=>
+    !store.exceptions.some(r=>exceptionMatch(r.label,date,reference)===true));
+   if(!missing.length)continue;
+   const row={
+    label:missing.length===2?'Dec 21 - Dec 22, 2026 (Brubakers notice)':'Dec '+missing[0].slice(-2)+', 2026 (Brubakers notice)',
+    text:'10:00 am - 4:00 pm',fixedStart:missing[0],fixedEnd:missing[missing.length-1]
+   };
+   const next=store.exceptions.findIndex(r=>exceptionMatch(r.label,'2026-12-23',reference)===true);
+   store.exceptions.splice(next<0?store.exceptions.length:next,0,row);
+  }
+  return stores;
+ }
+ function localTime(){
+  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+  const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
+  return {date:`${p.year}-${p.month}-${p.day}`,minute:Number(p.hour)*60+Number(p.minute)};
+ }
+ const today=()=>localTime().date;
  function schedule(store,date,reference){
-  const ex=store.exceptions.map(r=>[r,exceptionMatch(r.label,date,reference)]);if(ex.some(x=>x[1]===null))return null;
+  const ex=store.exceptions.map(r=>[r,r.fixedStart?date>=r.fixedStart&&date<=r.fixedEnd:exceptionMatch(r.label,date,reference)]);if(ex.some(x=>x[1]===null))return null;
   const special=ex.filter(x=>x[1]).map(x=>x[0]);
   const day=new Date(date+'T00:00:00Z').getUTCDay();
   const regular=store.regular.map(r=>[r,dayMatch(r.label,day)]);
@@ -59,25 +85,129 @@
   if(prior?.some(([s,e])=>e>1440&&minute<e-1440))return 'Scheduled open';
   return current===null||prior===null?'Hours uncertain':'Scheduled closed';
  }
- const ready=(async()=>{const response=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(source),{signal:AbortSignal.timeout(30000)});if(!response.ok)throw Error('Proxy HTTP '+response.status);const stores=parse(await response.text());if(!stores.length)throw Error('No UW schedules found');return {stores,reference:today()};})().catch(error=>({error:String(error)}));
- function node(tag,text,cls){const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;return el;}
- async function render(panel,properties,type){
-  panel.replaceChildren(node('p','Loading operating hours…'));if(type!=='foodServices'){panel.replaceChildren(node('p','Operating hours are not available for this vendor yet.'));return;}
-  const data=await ready;if(data.error){panel.replaceChildren(node('p','Operating hours unavailable. Please refresh or visit UW Food Services.'));return;}
-  const stores=data.stores.filter(s=>key(s.buildingCode)===key(properties.BuildingCode));
-  function draw(){const t=window.FoodSimulation.getTime();panel.replaceChildren();if(!stores.length)panel.append(node('p','No published hours matched this building.'));
-   for(const s of stores){const box=node('section','','hours-store');box.append(node('h3',s.name),node('p',status(s,t.date,t.minute,data.reference),'hours-status'));for(const [heading,rows] of [['Regular hours',s.regular],['Exceptions',s.exceptions]]){if(!rows.length)continue;box.append(node('h4',heading));for(const r of rows){const line=node('div','','hours-row');line.append(node('span',r.label),node('span',r.text));box.append(line);}}panel.append(box);}
-   const link=node('a','UW Food Services — published hours');link.href=source;link.target='_blank';link.rel='noopener noreferrer';panel.append(link,node('p','Retrieved '+data.reference+' via AllOrigins; source may be cached. Times are scheduled, not live confirmation.','hours-note'));
+ // A request is shared by every popup and map marker. Do not fetch per outlet.
+ const cacheKey='uw-food-hours-cache-v3';
+ const cacheLifetime=12*60*60*1000;
+ const refreshLifetime=30*60*1000;
+ const retryDelay=60*1000;
+ let inFlight=null, lastResult=null, lastAttempt=0;
+ const pendingPanels=new Set();
+ function readCache(){
+  try{
+   const value=JSON.parse(localStorage.getItem(cacheKey)||'null');
+   if(!value||!Array.isArray(value.stores)||!value.stores.length||!Number.isFinite(value.fetchedAt)||Date.now()-value.fetchedAt>cacheLifetime||value.fetchedAt>Date.now())return null;
+   if(!value.stores.every(s=>s.name&&s.buildingCode&&Array.isArray(s.regular)&&Array.isArray(s.exceptions)))return null;
+   return {...value,cached:true};
+  }catch{return null;}
+ }
+ function saveCache(data){try{localStorage.setItem(cacheKey,JSON.stringify(data));}catch{}}
+ async function fetchText(url,timeout=8000){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),timeout);
+  try{
+   const response=await fetch(url,{signal:controller.signal,cache:'no-store',credentials:'omit'});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   return await response.text();
+  }finally{clearTimeout(timer);}
+ }
+ async function fetchSchedules(){
+  const encoded=encodeURIComponent(source);
+  const sources=[
+   {name:'UW Food Services',url:source},
+   {name:'AllOrigins raw',url:'https://api.allorigins.win/raw?url='+encoded},
+   {name:'AllOrigins JSON',url:'https://api.allorigins.win/get?url='+encoded,json:true},
+   {name:'CORS.dev',url:'https://proxy.cors.dev/'+source}
+  ];
+  // Try the direct page and primary proxy together; then try alternatives.
+  async function attempt(item){
+   let html=await fetchText(item.url);
+   if(item.json){const payload=JSON.parse(html);html=payload.contents;}
+   if(typeof html!=='string')throw Error('Missing HTML response');
+   const stores=parse(html);
+   if(!stores.length)throw Error('No UW schedules found in response');
+   return {stores,reference:today(),fetchedAt:Date.now(),provider:item.name,cached:false};
   }
-  draw();panel.foodHoursRefresh=draw;
+  const errors=[];
+  for(const group of [sources.slice(0,2),sources.slice(2)]){
+   try{return await Promise.any(group.map(async item=>{
+    try{return await attempt(item);}catch(error){errors.push(item.name+': '+String(error));throw error;}
+   }));}catch{}
+  }
+  console.warn('[FoodHours] All retrieval methods failed:',errors);
+  const cached=readCache();
+  if(cached)return cached;
+  return {error:errors.join(' | ')||'Hours unavailable'};
+ }
+ function notifyPanels(data){
+  for(const update of pendingPanels){try{update(data);}catch(error){console.warn('[FoodHours] Popup update:',error);}}
+  window.dispatchEvent(new Event('food-hours-update'));
+  window.dispatchEvent(new Event('food-simulation-change'));
+ }
+ function load(force=false){
+  if(inFlight)return inFlight;
+  const now=Date.now();
+  if(!force&&lastResult){
+   if(!lastResult.error&&!lastResult.cached&&now-lastResult.fetchedAt<refreshLifetime)return Promise.resolve(lastResult);
+   if(now-lastAttempt<retryDelay)return Promise.resolve(lastResult);
+  }
+  lastAttempt=now;
+  inFlight=fetchSchedules().catch(error=>({error:String(error)})).then(data=>{
+   lastResult=data;
+   if(!data.error&&!data.cached)saveCache(data);
+   return data;
+  }).finally(()=>{inFlight=null;});
+  // Preserve the existing FoodHours.ready API while also refreshing all popups.
+  const request=inFlight;
+  request.then(notifyPanels);
+  return request;
+ }
+ function node(tag,text,cls){const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;return el;}
+ function render(panel,properties,type){
+  panel.replaceChildren(node('p','Loading operating hours…'));
+  if(type!=='foodServices'){
+   panel.replaceChildren(node('p','Operating hours are not available for this vendor yet.'));
+   return;
+  }
+  function draw(data){
+   panel.replaceChildren();
+   panel.foodHoursRefresh=()=>draw(data);
+   const link=node('a','UW Food Services — published hours');
+   link.href=source;link.target='_blank';link.rel='noopener noreferrer';
+   if(data.error){
+    panel.append(node('p','Operating hours are temporarily unavailable.'));
+    const retry=node('button','Retry loading hours');retry.type='button';
+    retry.addEventListener('click',async()=>{
+     retry.disabled=true;
+     panel.replaceChildren(node('p','Retrying operating hours…'));
+     await load(true);
+    });
+    panel.append(retry,link);
+    return;
+   }
+   const stores=data.stores.filter(s=>key(s.buildingCode)===key(properties.BuildingCode));
+   const t=window.FoodSimulation?.getTime?.()||localTime();
+   if(!stores.length)panel.append(node('p','No published hours matched this building.'));
+   for(const s of stores){
+    const box=node('section','','hours-store');
+    box.append(node('h3',s.name),node('p',status(s,t.date,t.minute,data.reference),'hours-status'));
+    for(const [heading,rows] of [['Regular hours',s.regular],['Exceptions',s.exceptions]]){
+     if(!rows.length)continue;
+     box.append(node('h4',heading));
+     for(const r of rows){const line=node('div','','hours-row');line.append(node('span',r.label),node('span',r.text));box.append(line);}
+    }
+    panel.append(box);
+   }
+   panel.append(link,node('p',(data.cached?'Saved schedule from ':'Retrieved ')+data.reference+' via '+(data.provider||'UW Food Services')+'. '+(data.cached?'Live retrieval failed; hours may have changed. ':'')+'Times are scheduled, not live confirmation.','hours-note'));
+  }
+  pendingPanels.add(draw);
+  // Popups are created before they are attached to the map. Retain their callbacks
+  // so that a successful retry updates the existing popup nodes as well.
+  return load().then(draw);
  }
  window.addEventListener('food-simulation-change',()=>document.querySelectorAll('.food-popup-panel').forEach(p=>p.foodHoursRefresh?.()));
- function buildingStatus(data,building,date,minute){
-  if(!data||data.error)return 'unknown';
-  const stores=data.stores.filter(s=>key(s.buildingCode)===key(building));if(!stores.length)return 'unknown';
-  function at(offset){const total=minute+offset;const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+Math.floor(total/1440));const states=stores.map(s=>status(s,d.toISOString().slice(0,10),total%1440,data.reference));return states.includes('Scheduled open')?'open':states.every(x=>x==='Scheduled closed')?'closed':'unknown';}
-  const current=at(0);if(current!=='open')return current;
-  for(let i=1;i<=60;i++){const next=at(i);if(next==='closed')return 'closing';if(next==='unknown')return 'open';}return 'open';
- }
- window.FoodHours={ready,render,parse,status,intervals,buildingStatus,findStore:(stores,building,name)=>stores.find(s=>key(s.buildingCode)===key(building)&&key(s.name)===key(name))};
+ window.addEventListener('online',()=>load(true));
+ // Refresh while the page is visible; failed requests are eligible for another try.
+ setInterval(()=>{if(!document.hidden)load();},60*1000);
+ window.FoodHours={get ready(){return load();},render,parse,status,intervals,schedule,refresh:()=>load(true),findStore:(stores,building,name)=>stores.find(s=>key(s.buildingCode)===key(building)&&key(s.name)===key(name))};
+ load();
 })();
