@@ -194,3 +194,11 @@
     .food-popup-tab { font-size: 11px; }
     .food-compare-label, .food-compare-status { font-size: 9px; }
 }
+/* Operating hours */
+.hours-store { margin:0 0 14px; padding:10px; border:1px solid #ddd; border-radius:9px; }
+.hours-store h3 { margin:0 0 6px; font-size:16px; }
+.hours-store h4 { margin:10px 0 4px; font-size:13px; }
+.hours-status { font-weight:bold; margin:4px 0; }
+.hours-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:6px 0; border-bottom:1px solid #eee; font-size:12px; }
+.hours-row span:last-child { text-align:right; }
+.hours-note { font-size:11px; color:#666; }
